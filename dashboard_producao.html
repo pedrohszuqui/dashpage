@@ -120,6 +120,12 @@
   #cloneSection .meta-card.tot .val{color:var(--green)}
   #cloneSection .meta-card.cor .val{color:var(--terra)}
   #cloneSection .meta-card.i144 .val{color:var(--green-d)}
+  #cloneSection .meta-card.a217 .val{color:#A06A17}
+  /* ---- A-217 (dez/2026): mesma seção do COR-17, em âmbar ---- */
+  .tag-a217{color:#A06A17;background:rgba(200,138,44,.12);border-color:rgba(200,138,44,.32)}
+  #a217Section{border-color:rgba(200,138,44,.24)}
+  #a217Section .meta-card{border-color:rgba(200,138,44,.22);background:rgba(255,252,246,.9)}
+  #a217Section .meta-card .val{color:#A06A17}
   .meta-line{font-size:13.5px;color:var(--muted-2);margin:10px 0;line-height:1.55}
   .meta-line b{color:var(--green-d)}
   .sub-note{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
@@ -135,42 +141,96 @@
     @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
   }
 
-  /* ===== Sistema de Design Ramires v1.0 (jul/2026) — normalização ===== */
+  /* ===== Sistema de Design Ramires v2.0 (Edição Gemini · dez/2026) ===== */
   :root{
     --green-900:#063D20; --green-700:#0A6B33; --green-600:#008F3D;
     --green-400:#37A863; --green-200:#8FD3A6; --green-50:#E8F4EC;
     --terra-800:#7A2E1E; --terra-600:#B9563F; --terra-400:#CE7A64;
-    --terra-50:#F8EEEA;
+    --terra-200:#E9BEB0; --terra-50:#F8EEEA;
     --ink-900:#14201B; --ink-700:#3A473F; --ink-500:#5A6B63; --ink-400:#8A9A92;
     --line-200:#E2E8E4; --line-soft:#EEF2EF; --zebra:#FAFBFA;
-    --bg-100:#F5F7F6; --panel:#FFFFFF; --deep:#0C2A19;
+    --bg-100:#F5F7F6; --panel:#FFFFFF; --deep:#0A2416;
+    --dark-canvas:#0B1711; --dark-surface:#12241A;
     --data-blue:#1565C0; --data-teal:#0E8C8C; --data-amber:#C88A2C; --data-red:#C0392B;
-    --radius-card:14px; --radius-sm:10px;
-    --font-display:'Space Grotesk',sans-serif;
-    --font-sans:'IBM Plex Sans',system-ui,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-    --font-mono:'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace;
+    --radius-card:16px; --radius-sm:12px; --radius-pill:9999px;
+    --shadow-tonal:0 1px 2px rgba(20,32,27,.04), 0 10px 28px -8px rgba(10,36,22,.07);
+    --shadow-hover:0 2px 6px rgba(20,32,27,.06), 0 16px 36px -10px rgba(10,36,22,.11);
+    --font-display:'Space Grotesk','Segoe UI Variable Display',system-ui,sans-serif;
+    --font-sans:'IBM Plex Sans','Segoe UI Variable Text',system-ui,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --font-mono:'IBM Plex Mono','Cascadia Mono',ui-monospace,Consolas,'SFMono-Regular',monospace;
   }
-  body{font-family:var(--font-sans);background:#F5F7F6;background-attachment:scroll}
-  h1,h2,h3,h4,h5{font-family:var(--font-display)}
+  body{
+    font-family:var(--font-sans);
+    background-color:#F5F7F6;
+    background-image:
+      radial-gradient(760px 380px at 12% 0%, rgba(0,143,61,.055), transparent 62%),
+      radial-gradient(640px 340px at 90% 4%, rgba(185,86,63,.04), transparent 60%);
+    background-attachment:scroll;
+    color:#14201B;
+  }
+  h1,h2,h3,h4,h5{font-family:var(--font-display);letter-spacing:-.02em}
   .hero h1,.topbar h1{background-image:none;-webkit-text-fill-color:currentColor}
+  /* topbar translúcida (vidro leve restrito à navegação fixa) */
+  .topbar{
+    background:rgba(245,247,246,.86);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #E2E8E4;
+  }
+  /* cartões com profundidade tonal M3 + retícula cinética em L */
+  .card,.kpi,.panel,.box,.sec,.chart-card,.kpi-card,.mini{
+    border-radius:var(--radius-card);
+    border-color:#E2E8E4;
+    box-shadow:var(--shadow-tonal);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .2s ease;
+  }
+  .card:hover,.kpi:hover,.kpi-card:hover,.mini:hover{
+    box-shadow:var(--shadow-hover);
+    border-color:#C6D0CA;
+  }
+  .kpi,.kpi-card{position:relative}
+  .kpi::after,.kpi-card::after{
+    content:'';position:absolute;right:10px;bottom:10px;width:12px;height:12px;
+    border-right:2px solid rgba(185,86,63,.35);border-bottom:2px solid rgba(185,86,63,.35);
+    border-bottom-right-radius:3px;pointer-events:none;
+    transition:transform .22s cubic-bezier(.2,.8,.2,1), border-color .2s ease;
+  }
+  .kpi:hover::after,.kpi-card:hover::after{
+    transform:translate(2px,2px);
+    border-color:rgba(0,143,61,.65);
+  }
+  /* controles e navegação em pílula M3 com resposta tátil e foco acessível */
+  .nav,.view-toggle,.seg,.pills,.tabs{border-radius:var(--radius-pill)}
+  .nav a,.week-pill,.pill,.tab,.day-btn,.month-btn,.view-toggle button,.seg button{
+    border-radius:var(--radius-pill);
+    transition:transform .14s ease, background-color .16s ease, color .16s ease, border-color .16s ease;
+  }
+  button:active:not(:disabled),.nav a:active{transform:scale(.98)}
+  button:focus-visible,a:focus-visible,select:focus-visible{
+    outline:none;box-shadow:0 0 0 3px rgba(0,143,61,.26);
+  }
+  /* faixa de inteligência calma / alertas refinados */
+  .alert,.insight,.callout{border-radius:14px}
   /* números sempre em mono tabular */
   .kpi .val,.kpi .value,.kpi .v,.kpi .n,.kpi .num,.kpi .big,
   .val,.value,.num,.big,.tabular,td.num,th.num,
-  .kpi-val,.kpi-value,.metric-val,.metric-value{
+  .kpi-val,.kpi-value,.metric-val,.metric-value,.k-val{
     font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-  /* rótulos em mono maiúsculo */
-  .kpi .lab,.kpi .label,.kpi .lbl,.kpi .l,.eyebrow,.section-tag,.tag,.chip-lab{
+  /* rótulos em mono maiúsculo (mínimo legível) */
+  .kpi .lab,.kpi .label,.kpi .lbl,.kpi .l,.k-label,.eyebrow,.section-tag,.tag,.chip-lab{
     font-family:var(--font-mono);letter-spacing:.08em}
   /* tabelas */
   table{border-collapse:collapse}
-  thead th{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;
-    text-transform:uppercase;color:#5A6B63;font-weight:500;border-bottom:1px solid #E2E8E4}
-  tbody td{font-family:var(--font-mono);border-bottom:1px solid #EEF2EF}
+  thead th{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;
+    text-transform:uppercase;color:#5A6B63;font-weight:600;border-bottom:1px solid #E2E8E4}
+  tbody td{font-family:var(--font-mono);font-variant-numeric:tabular-nums;border-bottom:1px solid #EEF2EF}
   tbody tr:nth-child(even){background:#FAFBFA}
+  tbody tr:hover td{background:rgba(0,143,61,.045)}
   tbody td:first-child{font-family:var(--font-sans)}
-  /* superfícies planas: nada de vidro fosco */
-  .card,.kpi,.panel,.box,.sec,.section,.chart-card{
-    -webkit-backdrop-filter:none;backdrop-filter:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  }
 </style>
 <style>
 /* Fontes embutidas (IBM Plex Mono, IBM Plex Sans, Space Grotesk) — SIL OFL 1.1 */
@@ -207,13 +267,13 @@
 
   <section id="cloneSection">
     <h2>Produção por clone</h2>
-    <p class="desc">Quantidade estaqueada de cada clone no mês, lida do bloco de clones da planilha. O <b>total de produção</b> é o total de bandejas por pessoa, que já inclui todos os clones (I-144 e COR-17); o bloco de clones só detalha quanto foi de cada um.</p>
+    <p class="desc">Quantidade estaqueada de cada clone no mês, lida do bloco de clones da planilha. O <b>total de produção</b> é o total de bandejas por pessoa, que já inclui todos os clones (I-144, COR-17 e, a partir de dez/2026, A-217); o bloco de clones só detalha quanto foi de cada um.</p>
     <div id="cloneBody"></div>
   </section>
 
   <section id="metaSection">
     <h2>Meta do mês</h2>
-    <p class="desc">Acompanhamento da meta mensal de estacas lida da planilha. A meta considera <b>todos os clones — I-144 (AEC0144) e COR-17</b>; o COR-17 também aparece em seção própria, com a quebra por dia e mês a mês. Projeções recalculadas sobre os dias úteis restantes.</p>
+    <p class="desc">Acompanhamento da meta mensal de estacas lida da planilha. A meta considera <b>todos os clones — I-144 (AEC0144), COR-17 e A-217</b>; o COR-17 e o A-217 também aparecem em seções próprias, com a quebra por dia e mês a mês. Projeções recalculadas sobre os dias úteis restantes.</p>
     <div id="metaBody"></div>
     <div id="prevChartBox" class="chart-box" style="height:360px;margin-top:18px;display:none">
       <canvas id="prevChart"></canvas>
@@ -232,9 +292,21 @@
     </div>
   </section>
 
+  <section id="a217Section" style="display:none">
+    <h2>Produção de A-217 <span class="tag-fora tag-a217">entra na meta</span></h2>
+    <p class="desc">Detalhamento do clone A-217 (contado a partir de dezembro/2026), lido do bloco de clones da planilha. Essa produção <b>já está dentro do total de bandejas por pessoa</b> (que não especifica clone) e conta para a meta mensal; esta seção só mostra quanto dela foi A-217, por dia e mês a mês.</p>
+    <div id="a217Body"></div>
+    <div id="a217ChartBox" class="chart-box" style="height:280px;margin-top:16px">
+      <canvas id="a217Chart"></canvas>
+    </div>
+    <div id="a217MesBox" class="chart-box" style="height:300px;margin-top:22px;display:none">
+      <canvas id="a217MesChart"></canvas>
+    </div>
+  </section>
+
   <section>
     <h2>Produção diária da equipe</h2>
-    <p class="desc">Bandejas estaqueadas por dia, <b>empilhadas por clone</b> (I-144 e COR-17); a altura total da barra é o total do dia. Dias sem estaqueamento (células com ".") não aparecem. Passe o mouse para ver a quantidade de cada clone.</p>
+    <p class="desc">Bandejas estaqueadas por dia, <b>empilhadas por clone</b> (I-144, COR-17 e A-217); a altura total da barra é o total do dia. Dias sem estaqueamento (células com ".") não aparecem. Passe o mouse para ver a quantidade de cada clone.</p>
     <div class="chart-box"><canvas id="teamChart"></canvas></div>
   </section>
 
@@ -276,7 +348,7 @@
 </div>
 
 <script>
-const M = {"sheet": "DEZEMBRO-2026", "year": 2026, "month": 12, "month_name": "Dezembro", "label": "Dezembro/2026", "meta_bandejas": 32, "estacas_por_bandeja": 187, "n_people": 6, "team_total_bandejas": 992.0, "team_total_estacas": 185504, "worked_day_count": 6, "day_series": [{"day": 10, "bandejas": 140.0, "estacas": 26180}, {"day": 11, "bandejas": 140.0, "estacas": 26180}, {"day": 14, "bandejas": 160.0, "estacas": 29920}, {"day": 15, "bandejas": 82.0, "estacas": 15334}, {"day": 16, "bandejas": 245.0, "estacas": 45815}, {"day": 17, "bandejas": 225.0, "estacas": 42075}], "day_series_total": [{"day": 10, "bandejas": 140.0, "estacas": 26180}, {"day": 11, "bandejas": 140.0, "estacas": 26180}, {"day": 14, "bandejas": 160.0, "estacas": 29920}, {"day": 15, "bandejas": 82.0, "estacas": 15334}, {"day": 16, "bandejas": 245.0, "estacas": 45815}, {"day": 17, "bandejas": 225.0, "estacas": 42075}], "cor17_total_bandejas": 0, "cor17_total_estacas": 0, "active_days": [{"day": 7, "active": false}, {"day": 8, "active": false}, {"day": 9, "active": false}, {"day": 10, "active": true}, {"day": 11, "active": true}, {"day": 14, "active": true}, {"day": 15, "active": true}, {"day": 16, "active": true}, {"day": 17, "active": true}, {"day": 18, "active": false}, {"day": 21, "active": false}, {"day": 22, "active": false}, {"day": 23, "active": false}, {"day": 28, "active": false}, {"day": 29, "active": false}, {"day": 30, "active": false}], "people": [{"name": "ANDREIA", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 34.0, "status": "produziu"}, {"day": 11, "value": 35.0, "status": "produziu"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 19.0, "status": "produziu"}, {"day": 16, "value": 31.0, "status": "produziu"}, {"day": 17, "value": 32.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 183.0, "total_estacas": 34221, "worked_days": 6, "hit_days": 4, "faltas": 0, "media_dia": 30.5, "pct_meta": 95.3}, {"name": "ANA JOSE", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 16.0, "status": "produziu"}, {"day": 11, "value": 35.0, "status": "produziu"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 15.0, "status": "produziu"}, {"day": 16, "value": 30.0, "status": "produziu"}, {"day": 17, "value": 32.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 160.0, "total_estacas": 29920, "worked_days": 6, "hit_days": 3, "faltas": 0, "media_dia": 26.67, "pct_meta": 83.3}, {"name": "RENATA", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 31.0, "status": "produziu"}, {"day": 11, "value": 35.0, "status": "produziu"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 16.0, "status": "produziu"}, {"day": 16, "value": 26.0, "status": "produziu"}, {"day": 17, "value": 32.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 172.0, "total_estacas": 32164, "worked_days": 6, "hit_days": 3, "faltas": 0, "media_dia": 28.67, "pct_meta": 89.6}, {"name": "ALINE", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 31.0, "status": "produziu"}, {"day": 11, "value": 35.0, "status": "produziu"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 17.0, "status": "produziu"}, {"day": 16, "value": 31.0, "status": "produziu"}, {"day": 17, "value": null, "status": "falta"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 146.0, "total_estacas": 27302, "worked_days": 6, "hit_days": 2, "faltas": 1, "media_dia": 24.33, "pct_meta": 76.0}, {"name": "JUSCILENE", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 28.0, "status": "produziu"}, {"day": 11, "value": null, "status": "falta"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 15.0, "status": "produziu"}, {"day": 16, "value": 30.0, "status": "produziu"}, {"day": 17, "value": 32.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 137.0, "total_estacas": 25619, "worked_days": 6, "hit_days": 2, "faltas": 1, "media_dia": 22.83, "pct_meta": 71.3}, {"name": "APOIO", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": null, "status": "sem_estaqueamento"}, {"day": 11, "value": null, "status": "sem_estaqueamento"}, {"day": 14, "value": null, "status": "sem_estaqueamento"}, {"day": 15, "value": null, "status": "sem_estaqueamento"}, {"day": 16, "value": 97.0, "status": "produziu"}, {"day": 17, "value": 97.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}], "total_bandejas": 194.0, "total_estacas": 36278, "worked_days": 2, "hit_days": 2, "faltas": 0, "media_dia": 97.0, "pct_meta": 303.1}], "meta_mensal": {"meta_estacas": 1300002, "dias_uteis": 16, "dias_trabalhados": 6, "realizado_estacas": 185691, "realizado_fonte": "clones_todos", "realizado_todos_clones_sheet": 185691, "n_people": 6, "equipe_efetiva": 5, "equipe_efetiva_contagens": [5, 5, 6, 5], "equipe_efetiva_dias": [14, 15, 16, 17], "estacas_por_bandeja": 187, "meta_bandejas_dia": 32, "disponivel": true, "pct_meta": 14.3, "faltam_estacas": 1114311, "meta_batida": false, "dias_uteis_restantes_metodo": "calendario_dias_uteis", "dias_uteis_restantes": 10, "necessario_estacas_dia": 111431, "necessario_bandejas_dia": 595.9, "necessario_bandejas_pessoa_dia": 119.2, "previsao_base": "media_4dias", "previsao_media_bandejas_dia": 178.0, "previsao_estacas_restantes": 332860, "previsao_total_estacas": 518551, "previsao_pct_meta": 39.9, "previsao_atinge_meta": false, "previsao_capacidade_dia_estacas": 33286, "previsao_capacidade_dia_bandejas": 178.0}, "clones_cor17": [], "clones": [{"nome": "COR17", "key": "COR17", "conta_meta": true, "daily": [], "total_bandejas": 0.0, "total_estacas": 0, "meta_sheet": 1}, {"nome": "AEC0144", "key": "AEC0144", "conta_meta": true, "daily": [{"day": 10, "bandejas": 27.0, "estacas": 5049}, {"day": 11, "bandejas": 140.0, "estacas": 26180}, {"day": 14, "bandejas": 160.0, "estacas": 29920}, {"day": 15, "bandejas": 82.0, "estacas": 15334}, {"day": 16, "bandejas": 245.0, "estacas": 45815}, {"day": 17, "bandejas": 130.0, "estacas": 24310}], "total_bandejas": 784.0, "total_estacas": 146608, "meta_sheet": 1300000}, {"nome": "A217", "key": "A217", "conta_meta": true, "daily": [{"day": 10, "bandejas": 114.0, "estacas": 21318}, {"day": 17, "bandejas": 95.0, "estacas": 17765}], "total_bandejas": 209.0, "total_estacas": 39083, "meta_sheet": 1}], "cor17_historico": [{"sheet": "JANEIRO-2026", "label": "Janeiro/2026", "label_curto": "Jan/26", "year": 2026, "month": 1, "bandejas": 35.0, "estacas": 6545}, {"sheet": "FEVEREIRO-2026", "label": "Fevereiro/2026", "label_curto": "Fev/26", "year": 2026, "month": 2, "bandejas": 0.0, "estacas": 0}, {"sheet": "MARÇO-2026", "label": "Março/2026", "label_curto": "Mar/26", "year": 2026, "month": 3, "bandejas": 0.0, "estacas": 0}, {"sheet": "ABRIL -2026", "label": "Abril/2026", "label_curto": "Abr/26", "year": 2026, "month": 4, "bandejas": 0.0, "estacas": 0}, {"sheet": "MAIO-2026", "label": "Maio/2026", "label_curto": "Mai/26", "year": 2026, "month": 5, "bandejas": 0.0, "estacas": 0}, {"sheet": "JUNHO-2026", "label": "Junho/2026", "label_curto": "Jun/26", "year": 2026, "month": 6, "bandejas": 106.0, "estacas": 19822}, {"sheet": "JULHO-2026", "label": "Julho/2026", "label_curto": "Jul/26", "year": 2026, "month": 7, "bandejas": 92.0, "estacas": 17204}, {"sheet": "AGOSTO-2026", "label": "Agosto/2026", "label_curto": "Ago/26", "year": 2026, "month": 8, "bandejas": 0.0, "estacas": 0}, {"sheet": "SETEMBRO-2026", "label": "Setembro/2026", "label_curto": "Set/26", "year": 2026, "month": 9, "bandejas": 376.0, "estacas": 70312}, {"sheet": "OUTUBRO-2026", "label": "Outubro/2026", "label_curto": "Out/26", "year": 2026, "month": 10, "bandejas": 180.0, "estacas": 33660}, {"sheet": "NOVEMBRO-2026 ", "label": "Novembro/2026", "label_curto": "Nov/26", "year": 2026, "month": 11, "bandejas": 0.0, "estacas": 0}, {"sheet": "DEZEMBRO-2026", "label": "Dezembro/2026", "label_curto": "Dez/26", "year": 2026, "month": 12, "bandejas": 0.0, "estacas": 0}]};
+const M = {"sheet": "DEZEMBRO-2026", "year": 2026, "month": 12, "month_name": "Dezembro", "label": "Dezembro/2026", "meta_bandejas": 32, "estacas_por_bandeja": 187, "n_people": 6, "team_total_bandejas": 992.0, "team_total_estacas": 185504, "worked_day_count": 6, "day_series": [{"day": 10, "bandejas": 140.0, "estacas": 26180}, {"day": 11, "bandejas": 140.0, "estacas": 26180}, {"day": 14, "bandejas": 160.0, "estacas": 29920}, {"day": 15, "bandejas": 82.0, "estacas": 15334}, {"day": 16, "bandejas": 245.0, "estacas": 45815}, {"day": 17, "bandejas": 225.0, "estacas": 42075}], "day_series_total": [{"day": 10, "bandejas": 140.0, "estacas": 26180}, {"day": 11, "bandejas": 140.0, "estacas": 26180}, {"day": 14, "bandejas": 160.0, "estacas": 29920}, {"day": 15, "bandejas": 82.0, "estacas": 15334}, {"day": 16, "bandejas": 245.0, "estacas": 45815}, {"day": 17, "bandejas": 225.0, "estacas": 42075}], "cor17_total_bandejas": 0, "cor17_total_estacas": 0, "a217_total_bandejas": 209.0, "a217_total_estacas": 39083, "active_days": [{"day": 7, "active": false}, {"day": 8, "active": false}, {"day": 9, "active": false}, {"day": 10, "active": true}, {"day": 11, "active": true}, {"day": 14, "active": true}, {"day": 15, "active": true}, {"day": 16, "active": true}, {"day": 17, "active": true}, {"day": 18, "active": false}, {"day": 21, "active": false}, {"day": 22, "active": false}, {"day": 23, "active": false}, {"day": 28, "active": false}, {"day": 29, "active": false}, {"day": 30, "active": false}], "people": [{"name": "ANDREIA", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 34.0, "status": "produziu"}, {"day": 11, "value": 35.0, "status": "produziu"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 19.0, "status": "produziu"}, {"day": 16, "value": 31.0, "status": "produziu"}, {"day": 17, "value": 32.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 183.0, "total_estacas": 34221, "worked_days": 6, "hit_days": 4, "faltas": 0, "media_dia": 30.5, "pct_meta": 95.3}, {"name": "ANA JOSE", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 16.0, "status": "produziu"}, {"day": 11, "value": 35.0, "status": "produziu"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 15.0, "status": "produziu"}, {"day": 16, "value": 30.0, "status": "produziu"}, {"day": 17, "value": 32.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 160.0, "total_estacas": 29920, "worked_days": 6, "hit_days": 3, "faltas": 0, "media_dia": 26.67, "pct_meta": 83.3}, {"name": "RENATA", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 31.0, "status": "produziu"}, {"day": 11, "value": 35.0, "status": "produziu"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 16.0, "status": "produziu"}, {"day": 16, "value": 26.0, "status": "produziu"}, {"day": 17, "value": 32.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 172.0, "total_estacas": 32164, "worked_days": 6, "hit_days": 3, "faltas": 0, "media_dia": 28.67, "pct_meta": 89.6}, {"name": "ALINE", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 31.0, "status": "produziu"}, {"day": 11, "value": 35.0, "status": "produziu"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 17.0, "status": "produziu"}, {"day": 16, "value": 31.0, "status": "produziu"}, {"day": 17, "value": null, "status": "falta"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 146.0, "total_estacas": 27302, "worked_days": 6, "hit_days": 2, "faltas": 1, "media_dia": 24.33, "pct_meta": 76.0}, {"name": "JUSCILENE", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": 28.0, "status": "produziu"}, {"day": 11, "value": null, "status": "falta"}, {"day": 14, "value": 32.0, "status": "produziu"}, {"day": 15, "value": 15.0, "status": "produziu"}, {"day": 16, "value": 30.0, "status": "produziu"}, {"day": 17, "value": 32.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "sem_estaqueamento"}], "total_bandejas": 137.0, "total_estacas": 25619, "worked_days": 6, "hit_days": 2, "faltas": 1, "media_dia": 22.83, "pct_meta": 71.3}, {"name": "APOIO", "daily": [{"day": 7, "value": null, "status": "vazio"}, {"day": 8, "value": null, "status": "vazio"}, {"day": 9, "value": null, "status": "vazio"}, {"day": 10, "value": null, "status": "sem_estaqueamento"}, {"day": 11, "value": null, "status": "sem_estaqueamento"}, {"day": 14, "value": null, "status": "sem_estaqueamento"}, {"day": 15, "value": null, "status": "sem_estaqueamento"}, {"day": 16, "value": 97.0, "status": "produziu"}, {"day": 17, "value": 97.0, "status": "produziu"}, {"day": 18, "value": null, "status": "vazio"}, {"day": 21, "value": null, "status": "vazio"}, {"day": 22, "value": null, "status": "vazio"}, {"day": 23, "value": null, "status": "vazio"}, {"day": 28, "value": null, "status": "vazio"}, {"day": 29, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}, {"day": 30, "value": null, "status": "vazio"}], "total_bandejas": 194.0, "total_estacas": 36278, "worked_days": 2, "hit_days": 2, "faltas": 0, "media_dia": 97.0, "pct_meta": 303.1}], "meta_mensal": {"meta_estacas": 1300002, "dias_uteis": 16, "dias_trabalhados": 6, "realizado_estacas": 185691, "realizado_fonte": "clones_todos", "realizado_todos_clones_sheet": 185691, "n_people": 6, "equipe_efetiva": 5, "equipe_efetiva_contagens": [5, 5, 6, 5], "equipe_efetiva_dias": [14, 15, 16, 17], "estacas_por_bandeja": 187, "meta_bandejas_dia": 32, "disponivel": true, "pct_meta": 14.3, "faltam_estacas": 1114311, "meta_batida": false, "dias_uteis_restantes_metodo": "calendario_dias_uteis", "dias_uteis_restantes": 10, "necessario_estacas_dia": 111431, "necessario_bandejas_dia": 595.9, "necessario_bandejas_pessoa_dia": 119.2, "previsao_base": "media_4dias", "previsao_media_bandejas_dia": 178.0, "previsao_estacas_restantes": 332860, "previsao_total_estacas": 518551, "previsao_pct_meta": 39.9, "previsao_atinge_meta": false, "previsao_capacidade_dia_estacas": 33286, "previsao_capacidade_dia_bandejas": 178.0}, "clones_cor17": [], "clones_a217": [{"nome": "A217", "key": "A217", "rotulo": "A-217", "conta_meta": true, "daily": [{"day": 10, "bandejas": 114.0, "estacas": 21318}, {"day": 17, "bandejas": 95.0, "estacas": 17765}], "total_bandejas": 209.0, "total_estacas": 39083, "meta_sheet": 1}], "clones": [{"nome": "COR17", "key": "COR17", "rotulo": "COR-17", "conta_meta": true, "daily": [], "total_bandejas": 0.0, "total_estacas": 0, "meta_sheet": 1}, {"nome": "AEC0144", "key": "AEC0144", "rotulo": "I-144", "conta_meta": true, "daily": [{"day": 10, "bandejas": 27.0, "estacas": 5049}, {"day": 11, "bandejas": 140.0, "estacas": 26180}, {"day": 14, "bandejas": 160.0, "estacas": 29920}, {"day": 15, "bandejas": 82.0, "estacas": 15334}, {"day": 16, "bandejas": 245.0, "estacas": 45815}, {"day": 17, "bandejas": 130.0, "estacas": 24310}], "total_bandejas": 784.0, "total_estacas": 146608, "meta_sheet": 1300000}, {"nome": "A217", "key": "A217", "rotulo": "A-217", "conta_meta": true, "daily": [{"day": 10, "bandejas": 114.0, "estacas": 21318}, {"day": 17, "bandejas": 95.0, "estacas": 17765}], "total_bandejas": 209.0, "total_estacas": 39083, "meta_sheet": 1}], "cor17_historico": [{"sheet": "JANEIRO-2026", "label": "Janeiro/2026", "label_curto": "Jan/26", "year": 2026, "month": 1, "bandejas": 35.0, "estacas": 6545}, {"sheet": "FEVEREIRO-2026", "label": "Fevereiro/2026", "label_curto": "Fev/26", "year": 2026, "month": 2, "bandejas": 0.0, "estacas": 0}, {"sheet": "MARÇO-2026", "label": "Março/2026", "label_curto": "Mar/26", "year": 2026, "month": 3, "bandejas": 0.0, "estacas": 0}, {"sheet": "ABRIL -2026", "label": "Abril/2026", "label_curto": "Abr/26", "year": 2026, "month": 4, "bandejas": 0.0, "estacas": 0}, {"sheet": "MAIO-2026", "label": "Maio/2026", "label_curto": "Mai/26", "year": 2026, "month": 5, "bandejas": 0.0, "estacas": 0}, {"sheet": "JUNHO-2026", "label": "Junho/2026", "label_curto": "Jun/26", "year": 2026, "month": 6, "bandejas": 106.0, "estacas": 19822}, {"sheet": "JULHO-2026", "label": "Julho/2026", "label_curto": "Jul/26", "year": 2026, "month": 7, "bandejas": 92.0, "estacas": 17204}, {"sheet": "AGOSTO-2026", "label": "Agosto/2026", "label_curto": "Ago/26", "year": 2026, "month": 8, "bandejas": 0.0, "estacas": 0}, {"sheet": "SETEMBRO-2026", "label": "Setembro/2026", "label_curto": "Set/26", "year": 2026, "month": 9, "bandejas": 376.0, "estacas": 70312}, {"sheet": "OUTUBRO-2026", "label": "Outubro/2026", "label_curto": "Out/26", "year": 2026, "month": 10, "bandejas": 180.0, "estacas": 33660}, {"sheet": "NOVEMBRO-2026 ", "label": "Novembro/2026", "label_curto": "Nov/26", "year": 2026, "month": 11, "bandejas": 0.0, "estacas": 0}, {"sheet": "DEZEMBRO-2026", "label": "Dezembro/2026", "label_curto": "Dez/26", "year": 2026, "month": 12, "bandejas": 0.0, "estacas": 0}], "a217_historico": [{"sheet": "DEZEMBRO-2026", "label": "Dezembro/2026", "label_curto": "Dez/26", "year": 2026, "month": 12, "bandejas": 209.0, "estacas": 39083}]};
 Chart.defaults.font.family = "'IBM Plex Sans', sans-serif";
 Chart.defaults.color = '#5A6B63';
 const META = M.meta_bandejas;
@@ -291,10 +363,11 @@ const EPB = M.estacas_por_bandeja;
 
 /* O total por pessoa da planilha é o total de bandejas, SEM especificar clone:
    já inclui todos os clones. O bloco de clones só DETALHA quanto foi de cada
-   um — por isso o total vem das pessoas e o COR-17 nunca é somado por cima. */
-const colorOfClone = c => c.key==='COR17' ? '#B9563F' : (c.key==='AEC0144' ? '#008F3D' : '#1565C0');
+   um — por isso o total vem das pessoas e o COR-17/A-217 nunca é somado por cima. */
+const CLONE_COR = {COR17:'#B9563F', AEC0144:'#008F3D', I144:'#008F3D', A217:'#C88A2C'};
+const colorOfClone = c => CLONE_COR[c.key] || '#1565C0';
 const cloneRows = (M.clones||[]).filter(c=>c.total_bandejas>0)
-  .map(c=>({nome:c.nome, key:c.key, band:c.total_bandejas, est:c.total_estacas, daily:c.daily||[]}))
+  .map(c=>({nome:c.rotulo||c.nome, key:c.key, band:c.total_bandejas, est:c.total_estacas, daily:c.daily||[]}))
   .sort((a,b)=>b.est-a.est);
 const totBandGeral = M.team_total_bandejas;
 const totEstGeral  = M.team_total_estacas;
@@ -318,7 +391,7 @@ document.getElementById('kpis').innerHTML = kpis.map(k=>`
        <div class="val">${fmtI(totEstGeral)} est</div>
        <div class="note">${fmtI(totBandGeral)} band · total por pessoa, todos os clones</div></div>`
   ].concat(cloneRows.map(c=>{
-    const cls = c.key==='COR17' ? 'cor' : (c.key==='AEC0144' ? 'i144' : '');
+    const cls = {COR17:'cor', AEC0144:'i144', I144:'i144', A217:'a217'}[c.key] || '';
     const pct = totBandGeral ? c.band/totBandGeral*100 : 0;
     return `<div class="meta-card ${cls}"><div class="lbl">${c.nome}</div>
        <div class="val">${fmtI(c.est)} est</div>
@@ -348,7 +421,8 @@ document.getElementById('kpis').innerHTML = kpis.map(k=>`
   const cards = [
     ['Meta mensal', fmtI(mt.meta_estacas)+' est', 'lida da planilha · todos os clones'],
     ['Realizado (todos os clones)', fmtI(mt.realizado_estacas)+' est',
-        M.cor17_total_estacas ? 'inclui '+fmtI(M.cor17_total_estacas)+' est de COR-17' : 'sem COR-17 no mês'],
+        [M.cor17_total_estacas ? 'inclui '+fmtI(M.cor17_total_estacas)+' est de COR-17' : 'sem COR-17 no mês',
+         M.a217_total_estacas ? fmtI(M.a217_total_estacas)+' est de A-217' : ''].filter(Boolean).join(' · ')],
     ['Faltam para a meta', mt.meta_batida?'meta batida ✓':fmtI(mt.faltam_estacas)+' est',
         mt.dias_uteis_restantes!=null?mt.dias_uteis_restantes+' dias úteis restantes (seg–sex)':'—'],
     ['Ritmo necessário do setor', mt.necessario_bandejas_dia?fmt(mt.necessario_bandejas_dia)+' band/dia':'—',
@@ -448,87 +522,94 @@ document.getElementById('kpis').innerHTML = kpis.map(k=>`
   })();
 })();
 
-/* ---------- COR-17: conta na meta, seção própria ---------- */
-(function(){
-  const sec = document.getElementById('corSection');
-  const cor = (M.clones_cor17 || []).filter(c => c.total_bandejas > 0);
-  const hist = (M.cor17_historico || []).filter(h => h.bandejas > 0);
-  // sem COR-17 no mês E sem histórico: a seção some sozinha
+/* ---------- Clones com seção própria: COR-17 e A-217 (dez/2026) ----------
+   Os dois contam na meta e já estão dentro do total por pessoa; a seção só
+   detalha quanto do mês foi do clone, por dia e mês a mês. */
+function secaoClone(o){
+  const sec = document.getElementById(o.id+'Section');
+  const cor = (o.lista || []).filter(c => c.total_bandejas > 0);
+  const hist = (o.hist || []).filter(h => h.bandejas > 0);
+  // sem o clone no mês E sem histórico: a seção some sozinha
   if(!sec || (!cor.length && hist.length < 2)) return;
   sec.style.display = '';
+  const N = o.nome;
 
   const totBand = cor.reduce((a,c)=>a+c.total_bandejas, 0);
   const totEst  = cor.reduce((a,c)=>a+c.total_estacas, 0);
-  // dias distintos em que houve estaqueamento de COR-17
+  // dias distintos em que houve estaqueamento do clone
   const dias = [...new Set(cor.flatMap(c=>c.daily.map(d=>d.day)))].sort((a,b)=>a-b);
   const mt = M.meta_mensal;
   const pctDoTotal = (mt && mt.realizado_estacas)
       ? (totEst / mt.realizado_estacas * 100) : null;
 
   const cards = [
-    ['Bandejas de COR-17', fmtI(totBand)+' band', cor.map(c=>c.nome).join(' · ') || '—'],
-    ['Estacas de COR-17', fmtI(totEst)+' est', 'somadas à meta do mês'],
-    ['Dias com COR-17', dias.length, dias.length? 'dias '+dias.join(', ') : '—'],
+    ['Bandejas de '+N, fmtI(totBand)+' band', cor.map(c=>c.nome).join(' · ') || '—'],
+    ['Estacas de '+N, fmtI(totEst)+' est', 'somadas à meta do mês'],
+    ['Dias com '+N, dias.length, dias.length? 'dias '+dias.join(', ') : '—'],
     ['Peso no realizado', pctDoTotal!=null? fmt(pctDoTotal)+'%' : '—',
       'do total que conta para a meta'],
   ];
   let linha = '';
   if(mt && mt.disponivel && totEst){
     const semCor = mt.realizado_estacas - totEst;
-    linha = `<div class="meta-line">Sem o COR-17, o mês estaria em
+    linha = `<div class="meta-line">Sem o ${N}, o mês estaria em
       <b>${fmtI(semCor)} estacas</b> (${fmt(semCor/mt.meta_estacas*100)}% da meta)
       em vez de <b>${fmtI(mt.realizado_estacas)} estacas</b> (${fmt(mt.pct_meta)}%).
       Desde set/2026 a meta acompanha <b>todos os clones</b>.</div>`;
   }
-  document.getElementById('corBody').innerHTML = cor.length
+  document.getElementById(o.id+'Body').innerHTML = cor.length
     ? `<div class="meta-grid">${cards.map(c=>`
         <div class="meta-card"><div class="lbl">${c[0]}</div><div class="val">${c[1]}</div><div class="note">${c[2]}</div></div>`).join('')}</div>
        ${linha}`
-    : `<div class="meta-line">Não houve estaqueamento de <b>COR-17</b> neste mês —
+    : `<div class="meta-line">Não houve estaqueamento de <b>${N}</b> neste mês —
         toda a produção do mês é dos demais clones. O histórico abaixo mostra os meses anteriores.</div>`;
 
-  // ---- COR-17 por dia (mês atual) ----
-  const box = document.getElementById('corChartBox');
+  // ---- clone por dia (mês atual) ----
+  const box = document.getElementById(o.id+'ChartBox');
   if(dias.length < 2){ box.style.display='none'; }
   else {
-    new Chart(document.getElementById('corChart'), {
+    new Chart(document.getElementById(o.id+'Chart'), {
       type:'bar',
       data:{ labels: dias.map(d=>'Dia '+d),
         datasets: cor.map(c=>({ label:c.nome+' · por dia',
           data: dias.map(d=>{ const h=c.daily.find(x=>x.day===d); return h? h.bandejas : 0; }),
-          backgroundColor:'#B9563F', borderRadius:6 })) },
+          backgroundColor:o.cor, borderRadius:6 })) },
       options:{ responsive:true, maintainAspectRatio:false,
         plugins:{ legend:{display: cor.length>1, position:'top',
             labels:{usePointStyle:true, boxWidth:8, font:{size:12}}},
-          title:{display:true, text:'COR-17 por dia no mês', font:{size:13}},
+          title:{display:true, text:N+' por dia no mês', font:{size:13}},
           tooltip:{callbacks:{afterLabel:c=>fmtI(c.raw*M.estacas_por_bandeja)+' estacas'}}},
-        scales:{ y:{ beginAtZero:true, title:{display:true,text:'bandejas de COR-17'} } } }
+        scales:{ y:{ beginAtZero:true, title:{display:true,text:'bandejas de '+N} } } }
     });
   }
 
-  // ---- COR-17 mês a mês (histórico) ----
-  const hAll = M.cor17_historico || [];
-  const mesBox = document.getElementById('corMesBox');
+  // ---- clone mês a mês (histórico) ----
+  const hAll = o.hist || [];
+  const mesBox = document.getElementById(o.id+'MesBox');
   if(mesBox && hAll.length >= 2){
     mesBox.style.display = 'block';
     const atual = M.sheet;
-    new Chart(document.getElementById('corMesChart'), {
+    new Chart(document.getElementById(o.id+'MesChart'), {
       type:'bar',
       data:{ labels: hAll.map(h=>h.label_curto || h.label),
-        datasets:[{ label:'Bandejas de COR-17',
+        datasets:[{ label:'Bandejas de '+N,
           data: hAll.map(h=>h.bandejas),
-          backgroundColor: hAll.map(h=> h.sheet===atual ? '#B9563F' : 'rgba(185,86,63,.42)'),
+          backgroundColor: hAll.map(h=> h.sheet===atual ? o.cor : o.corClara),
           borderRadius:6 }]},
       options:{ responsive:true, maintainAspectRatio:false,
         plugins:{ legend:{display:false},
-          title:{display:true, text:'COR-17 mês a mês (mês atual em destaque)', font:{size:13}},
+          title:{display:true, text:N+' mês a mês (mês atual em destaque)', font:{size:13}},
           tooltip:{callbacks:{
             title:c=>hAll[c[0].dataIndex].label,
             afterLabel:c=>fmtI(hAll[c.dataIndex].estacas)+' estacas'}}},
-        scales:{ y:{ beginAtZero:true, title:{display:true,text:'bandejas de COR-17'} } } }
+        scales:{ y:{ beginAtZero:true, title:{display:true,text:'bandejas de '+N} } } }
     });
   }
-})();
+}
+secaoClone({id:'cor', nome:'COR-17', lista:M.clones_cor17, hist:M.cor17_historico,
+            cor:'#B9563F', corClara:'rgba(185,86,63,.42)'});
+secaoClone({id:'a217', nome:'A-217', lista:M.clones_a217, hist:M.a217_historico,
+            cor:'#C88A2C', corClara:'rgba(200,138,44,.42)'});
 
 /* ---------- Gráfico da equipe por dia (total estaqueado) ---------- */
 const ds = M.day_series_total || M.day_series;

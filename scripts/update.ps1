@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Regenera o manifesto dos dashboards do Viveiro Ramires e publica no GitHub Pages.
+    Alinha os dashboards do Viveiro Ramires, regenera o manifesto e publica no GitHub Pages.
 .EXAMPLE
     .\scripts\update.ps1
 .EXAMPLE
@@ -15,17 +15,56 @@ param(
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-Push-Location $RepoRoot
 
+function Invoke-Native {
+    param(
+        [Parameter(Mandatory = $true)][string]$FilePath,
+        [string[]]$Arguments = @()
+    )
+    # Em Windows PowerShell 5.1, git escreve progresso/avisos em stderr.
+    # Com ErrorActionPreference=Stop isso geraria NativeCommandError falso.
+    $prevPref = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        & $FilePath @Arguments
+        $code = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $prevPref
+    }
+    if ($code -ne 0) {
+        throw "Falha ao executar '$FilePath $($Arguments -join ' ')' (codigo $code)."
+    }
+}
+
+function Find-Python {
+    foreach ($cmd in @("python", "python3", "py")) {
+        $found = Get-Command $cmd -ErrorAction SilentlyContinue
+        if ($found) { return $cmd }
+    }
+    throw "Python nao encontrado no PATH. Instale Python 3 para executar build_manifest.py."
+}
+
+Push-Location $RepoRoot
 try {
-    Write-Host "[1/3] Atualizando manifesto dos dashboards..." -ForegroundColor Green
-    python (Join-Path $PSScriptRoot "build_manifest.py")
-    if ($LASTEXITCODE -ne 0) {
-        throw "Falha ao executar build_manifest.py (codigo $LASTEXITCODE)."
+    $pyCmd = Find-Python
+    $pyArgs = @()
+    if ($pyCmd -eq "py") { $pyArgs += "-3" }
+    $pyArgs += (Join-Path $PSScriptRoot "build_manifest.py")
+
+    Write-Host "[1/3] Alinhando tema e atualizando manifesto dos dashboards..." -ForegroundColor Green
+    Invoke-Native -FilePath $pyCmd -Arguments $pyArgs
+
+    $prevPref = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    $status = @(git status --porcelain)
+    $statusCode = $LASTEXITCODE
+    $ErrorActionPreference = $prevPref
+    if ($statusCode -ne 0) {
+        throw "Falha ao verificar git status (codigo $statusCode)."
     }
 
-    $status = git status --porcelain
-    if (-not $status) {
+    if (-not $status -or $status.Count -eq 0) {
         Write-Host "Nenhuma alteracao encontrada para publicar." -ForegroundColor Yellow
         exit 0
     }
@@ -44,14 +83,9 @@ try {
     }
 
     Write-Host "`n[3/3] Commitando e enviando para GitHub Pages..." -ForegroundColor Green
-    git add -A
-    if ($LASTEXITCODE -ne 0) { throw "Falha no git add." }
-
-    git commit -m $Message
-    if ($LASTEXITCODE -ne 0) { throw "Falha no git commit." }
-
-    git push origin main
-    if ($LASTEXITCODE -ne 0) { throw "Falha no git push." }
+    Invoke-Native -FilePath "git" -Arguments @("add", "-A")
+    Invoke-Native -FilePath "git" -Arguments @("commit", "-m", $Message)
+    Invoke-Native -FilePath "git" -Arguments @("push", "origin", "main")
 
     Write-Host "`nPublicado com sucesso!" -ForegroundColor Green
     Write-Host "Portal ao vivo: https://pedrohszuqui.github.io/dashpage/" -ForegroundColor Cyan
