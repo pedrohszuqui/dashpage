@@ -9,7 +9,8 @@ Central de dashboards operacionais e gerenciais do **Viveiro Ramires**, publicad
 
 Todos os dashboards `.html` ficam diretamente na raiz do repositório. O portal [`index.html`](index.html) lê automaticamente o catálogo gerado em `dashboards.json` e `assets/dashboards-data.js`, oferecendo:
 
-- Cartões com identidade visual **Viveiro Ramires** (paleta verde-eucalipto `#008F3D`, floresta `#0A2416`, terracota `#B9563F`, colchetes cinéticos em L, Space Grotesk + IBM Plex Sans/Mono).
+- Cartões com identidade visual **Viveiro Ramires** (paleta verde-eucalipto `#008F3D`, floresta `#0A2416`, terracota `#B9563F`, colchetes cinéticos em L, Space Grotesk + IBM Plex Sans/Mono), com suporte a modo claro e modo escuro.
+- **Instalável como PWA** (Android, iOS, Windows e macOS) com `manifest.webmanifest`, ícones adaptáveis e `sw.js` em estratégia *Network-First* (sempre exibe dashboards atualizados quando online e funciona offline no campo).
 - Filtro por frente operacional e busca instantânea por nome, setor ou período.
 - Visualização rápida integrada (modal com seletor entre dashboards) e abertura em tela cheia.
 - Botão de cópia rápida do link direto de cada painel.

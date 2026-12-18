@@ -1,0 +1,65 @@
+{
+  "id": "./",
+  "name": "Viveiro Ramires — Central de Dashboards",
+  "short_name": "Ramires Dash",
+  "description": "Central de dashboards operacionais e gerenciais do Viveiro Ramires.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#0A2416",
+  "theme_color": "#0A2416",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Painel Gerencial",
+      "short_name": "Gerencial",
+      "description": "Abrir o Painel Gerencial consolidado do Viveiro Ramires",
+      "url": "./painel-gerencial-viveiro.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Inventário de Mudas",
+      "short_name": "Inventário",
+      "description": "Consultar estoque atual de mudas por setor e clone",
+      "url": "./dashboard-inventario.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Produção de Estacas",
+      "short_name": "Produção",
+      "description": "Acompanhar produção diária de estacas e metas",
+      "url": "./dashboard_producao.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

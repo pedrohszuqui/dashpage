@@ -13,13 +13,16 @@
     } catch (_) {}
   </script>
   <meta name="theme-color" content="#F5F7F6" id="themeColorMeta">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Viveiro Ramires">
+  <meta name="apple-mobile-web-app-title" content="Ramires Dash">
   <meta name="description" content="Viveiro Ramires — Central de Dashboards operacionais e gerenciais.">
   <title>Viveiro Ramires — Central de Dashboards</title>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="apple-touch-icon" href="assets/logo_viveiro.jpeg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -634,6 +637,80 @@
       background: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
       border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-install {
+      background: rgba(143, 211, 166, 0.14);
+      color: var(--green-200);
+      border-color: rgba(143, 211, 166, 0.36);
+    }
+
+    @media (hover: hover) {
+      .btn-install:hover {
+        background: rgba(143, 211, 166, 0.24);
+        border-color: var(--green-200);
+      }
+    }
+
+    /* Modal leve de instruções de instalação no iOS Safari */
+    dialog.ios-install-dialog {
+      inline-size: min(92dvw, 420px);
+      padding: 0;
+      border: 1px solid var(--line-200);
+      border-radius: 18px;
+      background: var(--panel);
+      color: var(--ink-900);
+      box-shadow: 0 24px 64px -16px rgba(4, 16, 9, 0.5);
+      overflow: clip;
+    }
+
+    dialog.ios-install-dialog::backdrop {
+      background: rgba(6, 18, 11, 0.68);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .ios-dialog-head {
+      background: var(--deep);
+      color: #FFFFFF;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-block-end: 2px solid var(--green-600);
+    }
+
+    .ios-dialog-head h2 {
+      font-size: 17px;
+      color: #FFFFFF;
+    }
+
+    .ios-dialog-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14.5px;
+      color: var(--ink-700);
+    }
+
+    .ios-steps {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ios-steps strong {
+      color: var(--ink-900);
+    }
+
+    .ios-dialog-foot {
+      padding: 0 18px 18px;
+      display: flex;
+      justify-content: flex-end;
     }
 
     .hero-kpis {
@@ -1729,6 +1806,24 @@
     </div>
   </dialog>
 
+  <dialog class="ios-install-dialog" id="iosInstallDialog" aria-labelledby="iosInstallTitle">
+    <div class="ios-dialog-head">
+      <h2 id="iosInstallTitle">Instalar no iPhone / iPad</h2>
+      <button type="button" class="viewer-btn close-btn" id="iosInstallClose">Fechar</button>
+    </div>
+    <div class="ios-dialog-body">
+      <p style="margin:0">Adicione o <strong>Viveiro Ramires — Dashpage</strong> à tela de início para abrir em tela cheia como aplicativo:</p>
+      <ol class="ios-steps">
+        <li>Toque no ícone <strong>Compartilhar</strong> na barra do Safari.</li>
+        <li>Role e selecione <strong>Adicionar à Tela de Início</strong>.</li>
+        <li>Confirme tocando em <strong>Adicionar</strong>.</li>
+      </ol>
+    </div>
+    <div class="ios-dialog-foot">
+      <button type="button" class="action-btn primary-action" id="iosInstallOk">Entendi</button>
+    </div>
+  </dialog>
+
   <script src="assets/dashboards-data.js"></script>
   <script>
     (function () {
@@ -1816,6 +1911,65 @@
         category: "Todos",
         query: ""
       };
+
+      /* ===== PWA: Service Worker + Fluxo de Instalação ===== */
+      let deferredInstallPrompt = null;
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const isIosSafari = /iphone|ipad|ipod/i.test(window.navigator.userAgent) && !window.MSStream && !isStandalone;
+      const iosDialog = document.getElementById("iosInstallDialog");
+      const iosClose = document.getElementById("iosInstallClose");
+      const iosOk = document.getElementById("iosInstallOk");
+
+      if (iosClose && iosDialog) {
+        iosClose.addEventListener("click", () => iosDialog.close());
+      }
+      if (iosOk && iosDialog) {
+        iosOk.addEventListener("click", () => iosDialog.close());
+      }
+      if (iosDialog) {
+        iosDialog.addEventListener("click", (ev) => {
+          if (ev.target === iosDialog) iosDialog.close();
+        });
+      }
+
+      function updateInstallButtonVisibility() {
+        const btn = document.getElementById("heroInstallBtn");
+        if (!btn) return;
+        const canShow = !isStandalone && (Boolean(deferredInstallPrompt) || isIosSafari);
+        btn.hidden = !canShow;
+      }
+
+      async function handleInstallClick() {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          try {
+            await deferredInstallPrompt.userChoice;
+          } catch (_) {}
+          deferredInstallPrompt = null;
+          updateInstallButtonVisibility();
+          return;
+        }
+        if (isIosSafari && iosDialog && !iosDialog.open) {
+          iosDialog.showModal();
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", (ev) => {
+        ev.preventDefault();
+        deferredInstallPrompt = ev;
+        updateInstallButtonVisibility();
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        updateInstallButtonVisibility();
+      });
+
+      if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+        });
+      }
 
       const els = {
         syncText: document.getElementById("syncText"),
@@ -1932,8 +2086,18 @@
             <button type="button" class="btn-pill btn-ghost-dark" id="heroPreviewBtn">
               Visualizar rápido
             </button>
+            <button type="button" class="btn-pill btn-install" id="heroInstallBtn" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" x2="12" y1="15" y2="3"/>
+              </svg>
+              Instalar app
+            </button>
           `;
           document.getElementById("heroPreviewBtn").addEventListener("click", () => openViewer(featured.id));
+          document.getElementById("heroInstallBtn").addEventListener("click", handleInstallClick);
+          updateInstallButtonVisibility();
         }
 
         els.viewerSelect.innerHTML = dashboards
