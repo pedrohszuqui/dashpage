@@ -271,7 +271,10 @@ def build_manifest() -> dict:
     if items and not any(i["featured"] for i in items):
         items[0]["featured"] = True
 
-    now = datetime.now()
+    if items:
+        latest_mtime = max(datetime.fromisoformat(i["updatedIso"]) for i in items)
+    else:
+        latest_mtime = datetime.now()
     categories = []
     for item in items:
         if item["category"] not in categories:
@@ -280,8 +283,8 @@ def build_manifest() -> dict:
     manifest = {
         "brand": "Viveiro Ramires",
         "portal": "Dashpage · Central de Dashboards",
-        "generatedIso": now.isoformat(timespec="seconds"),
-        "generatedLabel": now.strftime("%d/%m/%Y %H:%M"),
+        "generatedIso": latest_mtime.isoformat(timespec="seconds"),
+        "generatedLabel": latest_mtime.strftime("%d/%m/%Y %H:%M"),
         "totalDashboards": len(items),
         "categories": categories,
         "dashboards": items,

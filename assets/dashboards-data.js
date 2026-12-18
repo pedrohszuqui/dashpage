@@ -2,8 +2,8 @@
 window.DASHBOARDS_DATA = {
   "brand": "Viveiro Ramires",
   "portal": "Dashpage · Central de Dashboards",
-  "generatedIso": "2026-12-18T10:34:32",
-  "generatedLabel": "18/12/2026 10:34",
+  "generatedIso": "2026-12-18T10:18:50",
+  "generatedLabel": "18/12/2026 10:18",
   "totalDashboards": 7,
   "categories": [
     "Gestão",
