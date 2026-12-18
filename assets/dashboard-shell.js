@@ -31,6 +31,20 @@
     return darkMedia.matches ? "dark" : "light";
   }
 
+  function remapDatasetColor(color, isDark) {
+    if (typeof color !== "string") return color;
+    const c = color.trim().toLowerCase();
+    // Promove séries em tinta escura/azul profundo para bom contraste no modo escuro
+    if (isDark) {
+      if (c === "#14201b" || c === "#0a2416" || c === "#1e293b" || c === "#3a473f") return "#9AC4AC";
+      if (c.startsWith("rgba(20,32,27") || c.startsWith("rgba(20, 32, 27")) return "rgba(176, 208, 190, 0.42)";
+      if (c === "#1565c0") return "#5BA4F5";
+      if (c === "#008f3d") return "#37A863";
+      if (c === "#b9563f") return "#D47A63";
+    }
+    return color;
+  }
+
   function applyChartTheme() {
     const isDark = getEffectiveScheme() === "dark";
     if (typeof window.Chart === "undefined") return;
@@ -62,6 +76,20 @@
         }
         if (plugins.title) {
           plugins.title.color = isDark ? "#EDF4F0" : "#14201B";
+        }
+        if (chart.data && Array.isArray(chart.data.datasets)) {
+          for (const ds of chart.data.datasets) {
+            if (!ds) continue;
+            if (!ds._dpOrigBg && ds.backgroundColor !== undefined) ds._dpOrigBg = ds.backgroundColor;
+            if (!ds._dpOrigBorder && ds.borderColor !== undefined) ds._dpOrigBorder = ds.borderColor;
+            if (isDark) {
+              if (typeof ds._dpOrigBg === "string") ds.backgroundColor = remapDatasetColor(ds._dpOrigBg, true);
+              if (typeof ds._dpOrigBorder === "string") ds.borderColor = remapDatasetColor(ds._dpOrigBorder, true);
+            } else {
+              if (ds._dpOrigBg !== undefined) ds.backgroundColor = ds._dpOrigBg;
+              if (ds._dpOrigBorder !== undefined) ds.borderColor = ds._dpOrigBorder;
+            }
+          }
         }
         chart.update("none");
       }
