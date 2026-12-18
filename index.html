@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A2416">
+  <meta name="description" content="Viveiro Ramires — Central de Dashboards operacionais e gerenciais.">
+  <title>Viveiro Ramires — Central de Dashboards</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Viveiro Ramires — Sistema de Design v2.0 (Edição Gemini · Dez/2026) ===== */
+    :root {
+      --green-900: #063D20;
+      --green-700: #0A6B33;
+      --green-600: #008F3D;
+      --green-400: #37A863;
+      --green-200: #8FD3A6;
+      --green-50: #E8F4EC;
+
+      --terra-800: #7A2E1E;
+      --terra-600: #B9563F;
+      --terra-400: #CE7A64;
+      --terra-200: #E9BEB0;
+      --terra-50: #F8EEEA;
+
+      --ink-900: #14201B;
+      --ink-700: #3A473F;
+      --ink-500: #5A6B63;
+      --ink-400: #8A9A92;
+
+      --line-200: #E2E8E4;
+      --line-300: #C6D0CA;
+      --line-soft: #EEF2EF;
+      --zebra: #FAFBFA;
+      --bg-100: #F5F7F6;
+      --panel: #FFFFFF;
+      --deep: #0A2416;
+
+      --data-blue: #1565C0;
+      --data-blue-50: #EAF2FC;
+      --data-teal: #0E8C8C;
+      --data-teal-50: #E6F5F5;
+      --data-amber: #C88A2C;
+      --data-amber-50: #FBF4E6;
+      --data-red: #C0392B;
+
+      --radius-card: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 9999px;
+
+      --shadow-tonal: 0 1px 2px rgba(20, 32, 27, 0.04), 0 10px 28px -8px rgba(10, 36, 22, 0.07);
+      --shadow-hover: 0 2px 6px rgba(20, 32, 27, 0.06), 0 16px 36px -10px rgba(10, 36, 22, 0.12);
+
+      --font-display: 'Space Grotesk', 'Segoe UI Variable Display', system-ui, sans-serif;
+      --font-sans: 'IBM Plex Sans', 'Segoe UI Variable Text', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Cascadia Mono', ui-monospace, Consolas, monospace;
+
+      --container-max: 1220px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink-900);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg-100);
+      background-image:
+        radial-gradient(780px 390px at 10% 0%, rgba(0, 143, 61, 0.055), transparent 62%),
+        radial-gradient(660px 350px at 92% 3%, rgba(185, 86, 63, 0.045), transparent 60%);
+      background-attachment: scroll;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :is(a, button, input, select):focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 143, 61, 0.28);
+    }
+
+    /* ===== Topbar translúcida (vidro leve restrito à barra fixa) ===== */
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: rgba(245, 247, 246, 0.86);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-block-end: 1px solid var(--line-200);
+    }
+
+    .topbar-inner {
+      max-inline-size: var(--container-max);
+      margin-inline: auto;
+      padding-block: 12px;
+      padding-inline: clamp(16px, 3vw, 24px);
+      display: flex;
+      align-items: safe center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink-900);
+      margin-inline-end: auto;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-logo {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-200);
+      object-fit: cover;
+      background: var(--panel);
+      box-shadow: 0 1px 2px rgba(20, 32, 27, 0.06);
+      flex-shrink: 0;
+    }
+
+    .brand-mark-fallback {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--deep);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-900);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-500);
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-block: 6px;
+      padding-inline: 12px;
+      border-radius: var(--radius-pill);
+      background: var(--panel);
+      border: 1px solid var(--line-200);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-700);
+    }
+
+    .status-dot {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--green-600);
+      box-shadow: 0 0 0 3px var(--green-50);
+    }
+
+    /* ===== Main container ===== */
+    main {
+      flex: 1 0 auto;
+      inline-size: 100%;
+      max-inline-size: var(--container-max);
+      margin-inline: auto;
+      padding-block: clamp(20px, 3vw, 34px) 64px;
+      padding-inline: clamp(16px, 3vw, 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ===== Hero Floresta Escura (#0A2416) com cantos em L ===== */
+    .hero-forest {
+      position: relative;
+      background-color: var(--deep);
+      background-image:
+        radial-gradient(560px 320px at 8% 0%, rgba(55, 168, 99, 0.24), transparent 65%),
+        radial-gradient(520px 280px at 94% 100%, rgba(185, 86, 63, 0.22), transparent 62%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: clamp(24px, 3.8vw, 40px);
+      box-shadow: 0 14px 38px -12px rgba(10, 36, 22, 0.34);
+      overflow: clip;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.95fr);
+      gap: clamp(20px, 3vw, 36px);
+      align-items: center;
+    }
+
+    /* Colchetes em L do logotipo Viveiro Ramires */
+    .hero-forest::before,
+    .hero-forest::after {
+      content: "";
+      position: absolute;
+      inline-size: 22px;
+      block-size: 22px;
+      pointer-events: none;
+      transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .hero-forest::before {
+      inset-block-start: 14px;
+      inset-inline-start: 14px;
+      border-block-start: 2.5px solid var(--green-200);
+      border-inline-start: 2.5px solid var(--green-200);
+      border-start-start-radius: 5px;
+    }
+
+    .hero-forest::after {
+      inset-block-end: 14px;
+      inset-inline-end: 14px;
+      border-block-end: 2.5px solid var(--terra-400);
+      border-inline-end: 2.5px solid var(--terra-400);
+      border-end-end-radius: 5px;
+    }
+
+    .hero-forest:hover::before {
+      transform: translate(-2px, -2px);
+    }
+
+    .hero-forest:hover::after {
+      transform: translate(2px, 2px);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-inline-size: 0;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding-block: 5px;
+      padding-inline: 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(143, 211, 166, 0.14);
+      border: 1px solid rgba(143, 211, 166, 0.28);
+      color: var(--green-200);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-forest h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: rgba(232, 244, 236, 0.84);
+      font-size: 15.5px;
+      max-inline-size: 60ch;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-block-start: 4px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-block: 11px;
+      padding-inline: 20px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-pill:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--green-600);
+      color: #FFFFFF;
+      border-color: var(--green-400);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-400);
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(143, 211, 166, 0.18);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-kpi.wide {
+      grid-column: 1 / -1;
+      border-color: rgba(206, 122, 100, 0.28);
+    }
+
+    .hero-kpi-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(232, 244, 236, 0.72);
+    }
+
+    .hero-kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--green-200);
+    }
+
+    .hero-kpi.wide .hero-kpi-value {
+      font-size: 17px;
+      color: var(--terra-200);
+    }
+
+    .hero-kpi-sub {
+      font-size: 12.5px;
+      color: rgba(232, 244, 236, 0.72);
+    }
+
+    @media (max-width: 860px) {
+      .hero-forest {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== Faixa de Inteligência Calma + Filtros M3 ===== */
+    .controls-strip {
+      background: linear-gradient(135deg, rgba(0, 143, 61, 0.07), rgba(14, 140, 140, 0.05) 55%, rgba(185, 86, 63, 0.07));
+      border: 1px solid rgba(55, 168, 99, 0.3);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-top {
+      display: flex;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .controls-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .controls-heading h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-900);
+    }
+
+    .count-chip {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-900);
+      background: var(--green-50);
+      border: 1px solid rgba(0, 143, 61, 0.24);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-inline-size: 380px;
+      min-inline-size: 0;
+    }
+
+    .search-box svg {
+      position: absolute;
+      inset-inline-start: 14px;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-500);
+      pointer-events: none;
+    }
+
+    .search-input {
+      inline-size: 100%;
+      padding-block: 10px;
+      padding-inline: 40px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-200);
+      background: var(--panel);
+      color: var(--ink-900);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-400);
+    }
+
+    .search-input:hover {
+      border-color: var(--line-300);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding-block: 7px;
+      padding-inline: 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-200);
+      background: var(--panel);
+      color: var(--ink-700);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--green-400);
+      color: var(--green-700);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--green-600);
+      border-color: var(--green-600);
+      color: #FFFFFF;
+    }
+
+    .pill-btn .pill-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    /* ===== Grid de Dashboards (CSS Grid + Subgrid + Card semantics) ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .dash-card {
+      --accent: var(--green-600);
+      --accent-soft: var(--green-50);
+      --accent-ink: var(--green-900);
+
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-card);
+      padding: 20px 20px 16px;
+      box-shadow: var(--shadow-tonal);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+      overflow: clip;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.2s ease;
+    }
+
+    .dash-card[data-accent="terra"] {
+      --accent: var(--terra-600);
+      --accent-soft: var(--terra-50);
+      --accent-ink: var(--terra-800);
+    }
+
+    .dash-card[data-accent="blue"] {
+      --accent: var(--data-blue);
+      --accent-soft: var(--data-blue-50);
+      --accent-ink: #0F478A;
+    }
+
+    .dash-card[data-accent="teal"] {
+      --accent: var(--data-teal);
+      --accent-soft: var(--data-teal-50);
+      --accent-ink: #095E5E;
+    }
+
+    .dash-card[data-accent="amber"] {
+      --accent: var(--data-amber);
+      --accent-soft: var(--data-amber-50);
+      --accent-ink: #7A5110;
+    }
+
+    /* Barra superior de acento semântico */
+    .dash-card::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 3.5px;
+      background: var(--accent);
+    }
+
+    /* Retícula cinética em L no canto inferior direito */
+    .dash-card::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: 10px;
+      inset-block-end: 10px;
+      inline-size: 12px;
+      block-size: 12px;
+      border-inline-end: 2px solid rgba(185, 86, 63, 0.34);
+      border-block-end: 2px solid rgba(185, 86, 63, 0.34);
+      border-end-end-radius: 3px;
+      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease;
+    }
+
+    .dash-card:hover,
+    .dash-card:has(a.card-link:hover) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--line-300);
+    }
+
+    .dash-card:hover::after,
+    .dash-card:has(a.card-link:hover)::after {
+      transform: translate(2px, 2px);
+      border-color: rgba(0, 143, 61, 0.68);
+    }
+
+    .dash-card:has(a.card-link:focus-visible) {
+      box-shadow: 0 0 0 3px rgba(0, 143, 61, 0.28), var(--shadow-hover);
+      border-color: var(--green-600);
+    }
+
+    .dash-card header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-icon {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .cat-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .featured-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--deep);
+      color: var(--green-200);
+    }
+
+    .dash-card h3 {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink-900);
+    }
+
+    /* Stretched primary link pattern (Modern Web Guidance) */
+    .dash-card a.card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .dash-card a.card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .dash-card a.card-link:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* Elevate independent interactive controls above stretched overlay */
+    .dash-card:has(a.card-link) :is(a:not(.card-link), button) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--ink-700);
+      font-size: 14px;
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      line-clamp: 3;
+      overflow: clip;
+    }
+
+    .card-meta {
+      margin-block-start: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-block-start: 10px;
+      border-block-start: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--ink-500);
+    }
+
+    .card-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dash-card footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-inline-end: 12px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-block: 7px;
+      padding-inline: 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-200);
+      background: var(--bg-100);
+      color: var(--ink-900);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--green-50);
+      border-color: var(--green-400);
+      color: var(--green-900);
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .action-btn.primary-action {
+      background: var(--green-600);
+      border-color: var(--green-600);
+      color: #FFFFFF;
+    }
+
+    .action-btn.primary-action:hover {
+      background: var(--green-700);
+      border-color: var(--green-700);
+      color: #FFFFFF;
+    }
+
+    .action-btn.copied {
+      background: var(--green-50);
+      border-color: var(--green-600);
+      color: var(--green-900);
+    }
+
+    .open-hint {
+      margin-inline-start: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-700);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--panel);
+      border: 1px dashed var(--line-300);
+      border-radius: var(--radius-card);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--ink-500);
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      color: var(--ink-900);
+      margin-block-end: 6px;
+    }
+
+    /* ===== Native <dialog> Quick Viewer ===== */
+    dialog.viewer-dialog {
+      inline-size: min(96dvw, 1440px);
+      block-size: min(92dvh, 960px);
+      max-inline-size: none;
+      max-block-size: none;
+      padding: 0;
+      border: 1px solid var(--line-200);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow: 0 28px 80px -16px rgba(10, 36, 22, 0.45);
+      overflow: clip;
+    }
+
+    dialog.viewer-dialog[open] {
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    dialog.viewer-dialog::backdrop {
+      background: rgba(10, 36, 22, 0.62);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .viewer-bar {
+      background: var(--deep);
+      color: #FFFFFF;
+      padding-block: 10px;
+      padding-inline: 16px;
+      display: flex;
+      align-items: safe center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-block-end: 2px solid var(--green-600);
+    }
+
+    .viewer-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-inline-end: auto;
+      min-inline-size: 0;
+    }
+
+    .viewer-select {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(143, 211, 166, 0.32);
+      border-radius: var(--radius-pill);
+      padding-block: 6px;
+      padding-inline: 14px 28px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      max-inline-size: 320px;
+      cursor: pointer;
+    }
+
+    .viewer-select option {
+      background: var(--deep);
+      color: #FFFFFF;
+    }
+
+    .viewer-period {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--green-200);
+      white-space: nowrap;
+    }
+
+    .viewer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .viewer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-block: 7px;
+      padding-inline: 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .viewer-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .viewer-btn:active {
+      transform: scale(0.98);
+    }
+
+    .viewer-btn.close-btn {
+      background: rgba(185, 86, 63, 0.28);
+      border-color: rgba(206, 122, 100, 0.5);
+    }
+
+    .viewer-btn.close-btn:hover {
+      background: var(--terra-600);
+    }
+
+    .viewer-frame {
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+      display: block;
+      background: var(--bg-100);
+    }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      border-block-start: 1px solid var(--line-200);
+      background: var(--panel);
+      padding-block: 20px;
+      padding-inline: clamp(16px, 3vw, 24px);
+    }
+
+    .footer-inner {
+      max-inline-size: var(--container-max);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-500);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-700);
+      font-weight: 500;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Viveiro Ramires — Central de Dashboards">
+        <img
+          class="brand-logo"
+          src="assets/logo_viveiro.jpeg"
+          alt="Logo Viveiro Ramires"
+          width="40"
+          height="40"
+          onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+        >
+        <span class="brand-mark-fallback" hidden aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <path d="M18 17H9V55H48V46" stroke="#CE7A64" stroke-width="4.5" stroke-linecap="square"/>
+            <path d="M25 11H15V48H53V11H41" stroke="#37A863" stroke-width="4.5" stroke-linecap="square"/>
+            <polygon points="34,7 45,26 40,26 48,43 20,43 28,26 23,26" fill="#37A863"/>
+            <polygon points="34,19 38,46 30,46" fill="#CE7A64"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Viveiro Ramires</span>
+          <span class="brand-sub">Dashpage · Central de Dashboards</span>
+        </span>
+      </a>
+
+      <div class="topbar-meta">
+        <span class="status-pill" id="syncPill" title="Última sincronização dos dashboards">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="syncText">Carregando…</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-forest" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">
+          <svg width="15" height="15" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M18 17H9V55H48V46" stroke="#CE7A64" stroke-width="5" stroke-linecap="square"/>
+            <path d="M25 11H15V48H53V11H41" stroke="#8FD3A6" stroke-width="5" stroke-linecap="square"/>
+            <polygon points="34,7 45,26 40,26 48,43 20,43 28,26 23,26" fill="#8FD3A6"/>
+            <polygon points="34,19 38,46 30,46" fill="#CE7A64"/>
+          </svg>
+          Acompanhamento Operacional
+        </span>
+        <h1 id="hero-title">Central de Dashboards</h1>
+        <p class="hero-desc" id="heroDesc">
+          Indicadores atualizados do Viveiro Ramires em um único endereço — inventário, produção de estacas, qualidade, casa de sombra e casas de vegetação.
+        </p>
+        <div class="hero-actions" id="heroActions"></div>
+      </div>
+
+      <div class="hero-kpis" aria-label="Resumo do portal">
+        <div class="hero-kpi">
+          <span class="hero-kpi-label">Dashboards</span>
+          <span class="hero-kpi-value" id="kpiTotal">—</span>
+          <span class="hero-kpi-sub">painéis publicados</span>
+        </div>
+        <div class="hero-kpi">
+          <span class="hero-kpi-label">Frentes</span>
+          <span class="hero-kpi-value" id="kpiCategories">—</span>
+          <span class="hero-kpi-sub">áreas acompanhadas</span>
+        </div>
+        <div class="hero-kpi wide">
+          <span class="hero-kpi-label">Última atualização</span>
+          <span class="hero-kpi-value" id="kpiUpdated">—</span>
+          <span class="hero-kpi-sub" id="kpiFeaturedNote">Sincronizado com GitHub Pages</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-strip" aria-label="Filtros e busca de dashboards">
+      <div class="controls-top">
+        <div class="controls-heading">
+          <h2>Painéis disponíveis</h2>
+          <span class="count-chip" id="visibleCount">0</span>
+        </div>
+        <label class="search-box">
+          <span class="sr-only">Buscar dashboard por nome, setor ou arquivo</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar painel, setor ou período…"
+            autocomplete="off"
+          >
+        </label>
+      </div>
+      <div class="filter-pills" id="filterPills" role="group" aria-label="Filtrar por área"></div>
+    </section>
+
+    <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M18 17H9V55H48V46" stroke="#B9563F" stroke-width="5" stroke-linecap="square"/>
+          <path d="M25 11H15V48H53V11H41" stroke="#008F3D" stroke-width="5" stroke-linecap="square"/>
+          <polygon points="34,7 45,26 40,26 48,43 20,43 28,26 23,26" fill="#008F3D"/>
+          <polygon points="34,19 38,46 30,46" fill="#B9563F"/>
+        </svg>
+        <span>Viveiro Ramires · Sistema de Design v2.0</span>
+      </div>
+      <span class="mono" id="footerMeta">GitHub Pages · Dashpage</span>
+    </div>
+  </footer>
+
+  <dialog class="viewer-dialog" id="viewerDialog" aria-labelledby="viewerSelect">
+    <div class="viewer-bar">
+      <div class="viewer-title-group">
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M18 17H9V55H48V46" stroke="#CE7A64" stroke-width="5" stroke-linecap="square"/>
+          <path d="M25 11H15V48H53V11H41" stroke="#8FD3A6" stroke-width="5" stroke-linecap="square"/>
+          <polygon points="34,7 45,26 40,26 48,43 20,43 28,26 23,26" fill="#8FD3A6"/>
+          <polygon points="34,19 38,46 30,46" fill="#CE7A64"/>
+        </svg>
+        <select id="viewerSelect" class="viewer-select" aria-label="Alternar dashboard"></select>
+        <span class="viewer-period" id="viewerPeriod"></span>
+      </div>
+      <div class="viewer-actions">
+        <a id="viewerOpenNew" class="viewer-btn" href="#" target="_blank" rel="noopener">
+          Tela cheia
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h6v6"/>
+            <path d="M10 14 21 3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          </svg>
+        </a>
+        <button type="button" id="viewerClose" class="viewer-btn close-btn">Fechar</button>
+      </div>
+    </div>
+    <iframe id="viewerFrame" class="viewer-frame" title="Visualização do dashboard"></iframe>
+  </dialog>
+
+  <script src="assets/dashboards-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const ICONS = {
+        layers: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+        trees: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>',
+        sprout: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8Z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2Z"/></svg>',
+        shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+        filter: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
+        award: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+        thermometer: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>',
+        map: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>',
+        truck: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+        compass: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+        chart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>'
+      };
+
+      const state = {
+        manifest: null,
+        category: "Todos",
+        query: ""
+      };
+
+      const els = {
+        syncText: document.getElementById("syncText"),
+        heroActions: document.getElementById("heroActions"),
+        kpiTotal: document.getElementById("kpiTotal"),
+        kpiCategories: document.getElementById("kpiCategories"),
+        kpiUpdated: document.getElementById("kpiUpdated"),
+        kpiFeaturedNote: document.getElementById("kpiFeaturedNote"),
+        visibleCount: document.getElementById("visibleCount"),
+        searchInput: document.getElementById("searchInput"),
+        filterPills: document.getElementById("filterPills"),
+        cardsGrid: document.getElementById("cardsGrid"),
+        footerMeta: document.getElementById("footerMeta"),
+        viewerDialog: document.getElementById("viewerDialog"),
+        viewerSelect: document.getElementById("viewerSelect"),
+        viewerPeriod: document.getElementById("viewerPeriod"),
+        viewerOpenNew: document.getElementById("viewerOpenNew"),
+        viewerClose: document.getElementById("viewerClose"),
+        viewerFrame: document.getElementById("viewerFrame")
+      };
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalize(str) {
+        return String(str ?? "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function dashboardUrl(file) {
+        return new URL(file, window.location.href).href;
+      }
+
+      function openViewer(dashId) {
+        if (!state.manifest) return;
+        const item = state.manifest.dashboards.find((d) => d.id === dashId) || state.manifest.dashboards[0];
+        if (!item) return;
+
+        els.viewerSelect.value = item.id;
+        els.viewerPeriod.textContent = item.period ? `Período: ${item.period}` : "";
+        els.viewerOpenNew.href = item.file;
+        els.viewerFrame.src = item.file;
+        els.viewerFrame.title = item.title;
+
+        if (!els.viewerDialog.open) {
+          els.viewerDialog.showModal();
+        }
+      }
+
+      function closeViewer() {
+        if (els.viewerDialog.open) {
+          els.viewerDialog.close();
+        }
+        els.viewerFrame.removeAttribute("src");
+      }
+
+      async function copyDashboardLink(file, btn) {
+        const url = dashboardUrl(file);
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch (_) {
+          const tmp = document.createElement("textarea");
+          tmp.value = url;
+          tmp.setAttribute("readonly", "");
+          tmp.style.position = "fixed";
+          tmp.style.opacity = "0";
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+        }
+        const prev = btn.innerHTML;
+        btn.classList.add("copied");
+        btn.textContent = "Link copiado";
+        window.setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = prev;
+        }, 1800);
+      }
+
+      function renderHero(manifest) {
+        const dashboards = manifest.dashboards || [];
+        const featured = dashboards.find((d) => d.featured) || dashboards[0];
+
+        els.syncText.textContent = `Atualizado ${manifest.generatedLabel}`;
+        els.kpiTotal.textContent = String(dashboards.length);
+        els.kpiCategories.textContent = String((manifest.categories || []).length);
+        els.kpiUpdated.textContent = manifest.generatedLabel;
+        els.footerMeta.textContent = `Atualizado em ${manifest.generatedLabel} · ${dashboards.length} dashboards`;
+
+        if (featured) {
+          els.kpiFeaturedNote.textContent = `Destaque: ${featured.title} (${featured.period})`;
+          els.heroActions.innerHTML = `
+            <a class="btn-pill btn-primary" href="${esc(featured.file)}">
+              Abrir ${esc(featured.title)}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <button type="button" class="btn-pill btn-ghost-dark" id="heroPreviewBtn">
+              Visualizar rápido
+            </button>
+          `;
+          document.getElementById("heroPreviewBtn").addEventListener("click", () => openViewer(featured.id));
+        }
+
+        els.viewerSelect.innerHTML = dashboards
+          .map((d) => `<option value="${esc(d.id)}">${esc(d.title)}</option>`)
+          .join("");
+      }
+
+      function renderFilters(manifest) {
+        const dashboards = manifest.dashboards || [];
+        const counts = new Map();
+        counts.set("Todos", dashboards.length);
+        for (const d of dashboards) {
+          counts.set(d.category, (counts.get(d.category) || 0) + 1);
+        }
+
+        const list = ["Todos", ...(manifest.categories || [])];
+        els.filterPills.innerHTML = list
+          .map((cat) => {
+            const active = state.category === cat;
+            return `
+              <button
+                type="button"
+                class="pill-btn"
+                data-category="${esc(cat)}"
+                aria-pressed="${active ? "true" : "false"}"
+              >
+                <span>${esc(cat)}</span>
+                <span class="pill-count">${counts.get(cat) || 0}</span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      function renderCards() {
+        const dashboards = (state.manifest && state.manifest.dashboards) || [];
+        const q = normalize(state.query.trim());
+
+        const filtered = dashboards.filter((d) => {
+          const matchCat = state.category === "Todos" || d.category === state.category;
+          if (!matchCat) return false;
+          if (!q) return true;
+          const haystack = normalize(`${d.title} ${d.subtitle} ${d.category} ${d.period} ${d.file} ${d.htmlTitle}`);
+          return haystack.includes(q);
+        });
+
+        els.visibleCount.textContent = `${filtered.length} ${filtered.length === 1 ? "painel" : "painéis"}`;
+
+        if (!filtered.length) {
+          els.cardsGrid.innerHTML = `
+            <div class="empty-state">
+              <h3>Nenhum dashboard encontrado</h3>
+              <p>Tente limpar a busca ou selecionar outra frente operacional.</p>
+            </div>
+          `;
+          return;
+        }
+
+        els.cardsGrid.innerHTML = filtered
+          .map((d) => {
+            const iconSvg = ICONS[d.icon] || ICONS.chart;
+            return `
+              <article class="dash-card" data-accent="${esc(d.accent)}">
+                <header>
+                  <div class="card-top-row">
+                    <div class="card-icon">${iconSvg}</div>
+                    <div class="card-badges">
+                      ${d.featured ? '<span class="featured-tag">Principal</span>' : ""}
+                      <span class="cat-tag">${esc(d.category)}</span>
+                    </div>
+                  </div>
+                  <h3>
+                    <a class="card-link" href="${esc(d.file)}">${esc(d.title)}</a>
+                  </h3>
+                </header>
+
+                <div class="card-body">
+                  <p class="card-desc">${esc(d.subtitle)}</p>
+                  <div class="card-meta">
+                    <span title="Período de referência">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                      ${esc(d.period)}
+                    </span>
+                    <span title="Última atualização do arquivo">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      ${esc(d.updatedLabel)}
+                    </span>
+                  </div>
+                </div>
+
+                <footer>
+                  <button
+                    type="button"
+                    class="action-btn primary-action"
+                    data-preview="${esc(d.id)}"
+                    aria-label="Visualizar ${esc(d.title)} aqui"
+                  >
+                    Visualizar
+                  </button>
+                  <button
+                    type="button"
+                    class="action-btn"
+                    data-copy="${esc(d.file)}"
+                    aria-label="Copiar link de ${esc(d.title)}"
+                  >
+                    Copiar link
+                  </button>
+                  <span class="open-hint" aria-hidden="true">Abrir ↗</span>
+                </footer>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function applyManifest(manifest) {
+        state.manifest = manifest;
+        renderHero(manifest);
+        renderFilters(manifest);
+        renderCards();
+
+        // Allow deep linking directly into quick viewer via ?view=<id>
+        const params = new URLSearchParams(window.location.search);
+        const viewId = params.get("view");
+        if (viewId && manifest.dashboards.some((d) => d.id === viewId)) {
+          openViewer(viewId);
+        }
+      }
+
+      // Event delegation
+      els.filterPills.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-category]");
+        if (!btn) return;
+        state.category = btn.dataset.category;
+        renderFilters(state.manifest);
+        renderCards();
+      });
+
+      els.searchInput.addEventListener("input", (ev) => {
+        state.query = ev.target.value;
+        renderCards();
+      });
+
+      els.cardsGrid.addEventListener("click", (ev) => {
+        const previewBtn = ev.target.closest("button[data-preview]");
+        if (previewBtn) {
+          ev.preventDefault();
+          openViewer(previewBtn.dataset.preview);
+          return;
+        }
+        const copyBtn = ev.target.closest("button[data-copy]");
+        if (copyBtn) {
+          ev.preventDefault();
+          copyDashboardLink(copyBtn.dataset.copy, copyBtn);
+        }
+      });
+
+      els.viewerSelect.addEventListener("change", () => openViewer(els.viewerSelect.value));
+      els.viewerClose.addEventListener("click", closeViewer);
+      els.viewerDialog.addEventListener("click", (ev) => {
+        if (ev.target === els.viewerDialog) closeViewer();
+      });
+      els.viewerDialog.addEventListener("close", () => {
+        els.viewerFrame.removeAttribute("src");
+      });
+
+      // Boot: instant render from embedded data + fresh fetch from dashboards.json on HTTP(S)
+      if (window.DASHBOARDS_DATA) {
+        applyManifest(window.DASHBOARDS_DATA);
+      }
+      if (window.location.protocol !== "file:") {
+        fetch("./dashboards.json", { cache: "no-store" })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data && Array.isArray(data.dashboards)) {
+              applyManifest(data);
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
