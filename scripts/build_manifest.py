@@ -17,6 +17,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 IGNORE_FILES = {"index.html", "404.html"}
 
+HEAD_START = "<!-- dashpage-head:start -->"
+HEAD_END = "<!-- dashpage-head:end -->"
+BODY_START = "<!-- dashpage-body:start -->"
+BODY_END = "<!-- dashpage-body:end -->"
+
+DASHPAGE_HEAD_SNIPPET = f"""{HEAD_START}
+<meta name="color-scheme" content="light dark">
+<script>try{{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){{document.querySelector('meta[name="color-scheme"]').content=s;}}}}catch(_){{}}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/dashboard-theme.css">
+{HEAD_END}"""
+
+DASHPAGE_BODY_SNIPPET = f"""{BODY_START}
+<script src="assets/dashboards-data.js" defer></script>
+<script src="assets/dashboard-shell.js" defer></script>
+{BODY_END}"""
+
 # Known Ramires Viveiro dashboard catalog rules (matched against lowercase filename).
 # Any new/unknown .html dashboard added later automatically gets sensible defaults.
 KNOWN_RULES = [
@@ -219,6 +238,43 @@ def match_rule(filename: str) -> dict | None:
     return None
 
 
+def harmonize_dashboard_html(path: Path) -> bool:
+    """Idempotently aligns a dashboard HTML file with Dashpage theme, dark mode, mobile & PWA shell.
+
+    Preserves the file's original mtime so dashboard update timestamps reflect data updates.
+    Returns True if the file was modified.
+    """
+    stat = path.stat()
+    original = path.read_text(encoding="utf-8", errors="ignore")
+    updated = original
+
+    # Ensure viewport-fit=cover for mobile notches/safe-areas
+    vp_re = re.compile(r'<meta\s+name=["\']viewport["\'][^>]*>', re.IGNORECASE)
+    vp_tag = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+    if vp_re.search(updated):
+        updated = vp_re.sub(vp_tag, updated, count=1)
+
+    # Inject or refresh head snippet right before </head> (after inline <style> so cascade overrides cleanly)
+    head_block_re = re.compile(re.escape(HEAD_START) + r".*?" + re.escape(HEAD_END), re.DOTALL)
+    if head_block_re.search(updated):
+        updated = head_block_re.sub(lambda _: DASHPAGE_HEAD_SNIPPET, updated, count=1)
+    else:
+        updated = re.sub(r"</head>", lambda _: f"\n{DASHPAGE_HEAD_SNIPPET}\n</head>", updated, count=1, flags=re.IGNORECASE)
+
+    # Inject or refresh body snippet right before </body>
+    body_block_re = re.compile(re.escape(BODY_START) + r".*?" + re.escape(BODY_END), re.DOTALL)
+    if body_block_re.search(updated):
+        updated = body_block_re.sub(lambda _: DASHPAGE_BODY_SNIPPET, updated, count=1)
+    else:
+        updated = re.sub(r"</body>", lambda _: f"\n{DASHPAGE_BODY_SNIPPET}\n</body>", updated, count=1, flags=re.IGNORECASE)
+
+    if updated != original:
+        path.write_text(updated, encoding="utf-8")
+        os.utime(path, (stat.st_atime, stat.st_mtime))
+        return True
+    return False
+
+
 def build_manifest() -> dict:
     html_files = sorted(
         [
@@ -228,6 +284,13 @@ def build_manifest() -> dict:
         ],
         key=lambda p: p.name.lower(),
     )
+
+    styled_count = 0
+    for path in html_files:
+        if harmonize_dashboard_html(path):
+            styled_count += 1
+    if styled_count:
+        print(f"Aligned {styled_count} dashboard(s) with Dashpage theme & dark mode.")
 
     items = []
     for path in html_files:

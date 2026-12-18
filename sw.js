@@ -4,13 +4,15 @@
  *    (always shows fresh dashboards when online; works offline in the field).
  *  - Stale-While-Revalidate for static icons and brand assets.
  */
-const CACHE_NAME = "ramires-dashpage-v1";
+const CACHE_NAME = "ramires-dashpage-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./dashboards.json",
   "./assets/dashboards-data.js",
+  "./assets/dashboard-theme.css",
+  "./assets/dashboard-shell.js",
   "./assets/logo_viveiro.jpeg",
   "./assets/favicon.svg",
   "./assets/icon-192.png",

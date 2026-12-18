@@ -26,8 +26,8 @@ window.DASHBOARDS_DATA = {
       "generatedAt": "18/12/2026 10:18",
       "updatedIso": "2026-12-18T10:18:34",
       "updatedLabel": "18/12/2026 10:18",
-      "sizeBytes": 752562,
-      "sizeKb": 735,
+      "sizeBytes": 753291,
+      "sizeKb": 736,
       "featured": true,
       "order": 1
     },
@@ -44,8 +44,8 @@ window.DASHBOARDS_DATA = {
       "generatedAt": "18/12/2026 10:18",
       "updatedIso": "2026-12-18T10:18:35",
       "updatedLabel": "18/12/2026 10:18",
-      "sizeBytes": 513140,
-      "sizeKb": 501,
+      "sizeBytes": 513867,
+      "sizeKb": 502,
       "featured": false,
       "order": 10
     },
@@ -62,7 +62,7 @@ window.DASHBOARDS_DATA = {
       "generatedAt": "18/12/2026 10:18",
       "updatedIso": "2026-12-18T10:18:46",
       "updatedLabel": "18/12/2026 10:18",
-      "sizeBytes": 714409,
+      "sizeBytes": 715138,
       "sizeKb": 698,
       "featured": false,
       "order": 20
@@ -80,7 +80,7 @@ window.DASHBOARDS_DATA = {
       "generatedAt": "18/12/2026 10:18",
       "updatedIso": "2026-12-18T10:18:42",
       "updatedLabel": "18/12/2026 10:18",
-      "sizeBytes": 1081872,
+      "sizeBytes": 1082599,
       "sizeKb": 1057,
       "featured": false,
       "order": 30
@@ -98,8 +98,8 @@ window.DASHBOARDS_DATA = {
       "generatedAt": "18/12/2026 10:18",
       "updatedIso": "2026-12-18T10:18:50",
       "updatedLabel": "18/12/2026 10:18",
-      "sizeBytes": 685017,
-      "sizeKb": 669,
+      "sizeBytes": 685746,
+      "sizeKb": 670,
       "featured": false,
       "order": 40
     },
@@ -116,8 +116,8 @@ window.DASHBOARDS_DATA = {
       "generatedAt": "18/12/2026 10:18",
       "updatedIso": "2026-12-18T10:18:48",
       "updatedLabel": "18/12/2026 10:18",
-      "sizeBytes": 707596,
-      "sizeKb": 691,
+      "sizeBytes": 708325,
+      "sizeKb": 692,
       "featured": false,
       "order": 45
     },
@@ -134,8 +134,8 @@ window.DASHBOARDS_DATA = {
       "generatedAt": "18/12/2026 10:18",
       "updatedIso": "2026-12-18T10:18:38",
       "updatedLabel": "18/12/2026 10:18",
-      "sizeBytes": 895074,
-      "sizeKb": 874,
+      "sizeBytes": 895803,
+      "sizeKb": 875,
       "featured": false,
       "order": 50
     }

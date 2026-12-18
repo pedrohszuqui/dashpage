@@ -1,0 +1,501 @@
+/* ==========================================================================
+   Viveiro Ramires — Dashpage Shared Dashboard Theme (v2.0 · Light & Dark)
+   Alinha todos os dashboards publicados à identidade, modo escuro e
+   responsividade mobile do portal Dashpage.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --dp-canvas: light-dark(#F5F7F6, #0B1711);
+  --dp-panel: light-dark(#FFFFFF, #12241A);
+  --dp-panel-subtle: light-dark(#F5F7F6, #183024);
+  --dp-zebra: light-dark(#FAFBFA, #162B1F);
+  --dp-topbar: light-dark(rgba(245, 247, 246, 0.88), rgba(11, 23, 17, 0.88));
+  --dp-shell-bg: light-dark(rgba(10, 36, 22, 0.96), rgba(8, 22, 14, 0.96));
+
+  --dp-ink: light-dark(#14201B, #EDF4F0);
+  --dp-ink-2: light-dark(#3A473F, #BED0C5);
+  --dp-muted: light-dark(#5A6B63, #8EA397);
+  --dp-weak: light-dark(#8A9A92, #6E8578);
+
+  --dp-border: light-dark(#E2E8E4, #203A2B);
+  --dp-border-strong: light-dark(#C6D0CA, #335843);
+  --dp-divider: light-dark(#EEF2EF, #1A3024);
+
+  --dp-green: light-dark(#008F3D, #37A863);
+  --dp-green-d: light-dark(#0A6B33, #8FD3A6);
+  --dp-green-soft: light-dark(#E8F4EC, rgba(55, 168, 99, 0.16));
+
+  --dp-terra: light-dark(#B9563F, #CE7A64);
+  --dp-terra-d: light-dark(#7A2E1E, #E9BEB0);
+  --dp-terra-soft: light-dark(#F8EEEA, rgba(206, 122, 100, 0.18));
+
+  --dp-blue: light-dark(#1565C0, #64A8F0);
+  --dp-amber: light-dark(#C88A2C, #E0A84C);
+  --dp-teal: light-dark(#0E8C8C, #3FC4C4);
+  --dp-red: light-dark(#C0392B, #E86F63);
+
+  --dp-mist-g: light-dark(rgba(0, 143, 61, 0.055), rgba(55, 168, 99, 0.11));
+  --dp-mist-t: light-dark(rgba(185, 86, 63, 0.045), rgba(206, 122, 100, 0.085));
+  --dp-shadow-1: light-dark(rgba(20, 32, 27, 0.04), rgba(0, 0, 0, 0.34));
+  --dp-shadow-2: light-dark(rgba(10, 36, 22, 0.07), rgba(0, 0, 0, 0.48));
+  --dp-shadow-h1: light-dark(rgba(20, 32, 27, 0.06), rgba(0, 0, 0, 0.44));
+  --dp-shadow-h2: light-dark(rgba(10, 36, 22, 0.11), rgba(0, 0, 0, 0.58));
+
+  --dp-scrollbar-thumb: light-dark(#9AB0A3, #355845);
+  --dp-scrollbar-track: light-dark(#EDF2EE, #0E1D15);
+  --dp-bar-h: 0px;
+
+  /* Mapeia todas as variáveis comuns dos dashboards do Viveiro Ramires */
+  --bg: var(--dp-canvas);
+  --bg-100: var(--dp-canvas);
+  --card: var(--dp-panel);
+  --card-solid: var(--dp-panel);
+  --card-strong: var(--dp-panel);
+  --panel: var(--dp-panel);
+  --surface: var(--dp-panel);
+  --zebra: var(--dp-zebra);
+
+  --border: var(--dp-border);
+  --line: var(--dp-border);
+  --line-200: var(--dp-border);
+  --line-soft: var(--dp-divider);
+
+  --text: var(--dp-ink);
+  --ink: var(--dp-ink);
+  --ink-900: var(--dp-ink);
+  --ink-700: var(--dp-ink-2);
+  --muted-2: var(--dp-ink-2);
+  --muted2: var(--dp-ink-2);
+  --muted: var(--dp-muted);
+  --ink-500: var(--dp-muted);
+  --ink-400: var(--dp-weak);
+
+  --green: var(--dp-green);
+  --verde: var(--dp-green);
+  --ok: var(--dp-green);
+  --green-d: var(--dp-green-d);
+  --verde-d: var(--dp-green-d);
+  --verde-l: var(--dp-green-soft);
+  --green-50: var(--dp-green-soft);
+
+  --terra: var(--dp-terra);
+  --terracota: var(--dp-terra);
+  --bad: var(--dp-terra);
+  --terra-d: var(--dp-terra-d);
+  --terracota-l: var(--dp-terra-soft);
+  --terra-50: var(--dp-terra-soft);
+
+  --blue: var(--dp-blue);
+  --azul: var(--dp-blue);
+  --cold: var(--dp-blue);
+  --amber: var(--dp-amber);
+  --gold: var(--dp-amber);
+  --warn: var(--dp-amber);
+  --purple: var(--dp-teal);
+  --red: var(--dp-red);
+  --hot: var(--dp-red);
+
+  --shadow-tonal: 0 1px 2px var(--dp-shadow-1), 0 10px 28px -8px var(--dp-shadow-2);
+  --shadow-hover: 0 2px 6px var(--dp-shadow-h1), 0 16px 36px -10px var(--dp-shadow-h2);
+  --shadow: var(--shadow-tonal);
+  --sh-1: 0 1px 2px var(--dp-shadow-1);
+  --sh-2: var(--shadow-tonal);
+  --sh-3: var(--shadow-hover);
+
+  accent-color: var(--dp-green);
+  scrollbar-color: var(--dp-scrollbar-thumb) var(--dp-scrollbar-track);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root.dp-has-shell {
+  --dp-bar-h: calc(50px + env(safe-area-inset-top, 0px));
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--dp-bar-h) + 74px);
+}
+
+/* ===== Superfície base alinhada ao portal ===== */
+body {
+  background-color: var(--dp-canvas) !important;
+  background-image:
+    radial-gradient(780px 390px at 10% 0%, var(--dp-mist-g), transparent 62%),
+    radial-gradient(660px 350px at 92% 3%, var(--dp-mist-t), transparent 60%) !important;
+  background-attachment: scroll !important;
+  color: var(--dp-ink) !important;
+  overflow-wrap: break-word;
+}
+
+/* ===== Barra unificada do portal (exibida apenas fora do iframe) ===== */
+.dp-shell-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 200;
+  background: var(--dp-shell-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-block-end: 2px solid #008F3D;
+  padding-block-start: env(safe-area-inset-top, 0px);
+  color: #FFFFFF;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+.dp-shell-inner {
+  max-inline-size: 1280px;
+  margin-inline: auto;
+  padding-block: 7px;
+  padding-inline-start: max(14px, env(safe-area-inset-left, 0px));
+  padding-inline-end: max(14px, env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dp-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding-block: 6px;
+  padding-inline: 12px;
+  border-radius: 9999px;
+  background: rgba(143, 211, 166, 0.14);
+  border: 1px solid rgba(143, 211, 166, 0.34);
+  color: #8FD3A6;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.dp-back-btn:hover {
+  background: rgba(143, 211, 166, 0.24);
+  color: #FFFFFF;
+}
+
+.dp-back-btn:active {
+  transform: scale(0.97);
+}
+
+.dp-switcher-wrap {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-switcher {
+  color-scheme: dark;
+  inline-size: 100%;
+  max-inline-size: 340px;
+  min-block-size: 36px;
+  padding-block: 5px;
+  padding-inline: 12px 26px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dp-switcher option {
+  background: #0A2416;
+  color: #FFFFFF;
+}
+
+.dp-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #E8F4EC;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.dp-theme-btn:hover {
+  background: rgba(143, 211, 166, 0.22);
+  border-color: rgba(143, 211, 166, 0.5);
+}
+
+.dp-theme-btn:active {
+  transform: scale(0.95);
+}
+
+.dp-theme-btn .dp-opt-light { display: none; }
+.dp-theme-btn .dp-opt-dark { display: inline-flex; align-items: center; }
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .dp-theme-btn .dp-opt-dark { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .dp-theme-btn .dp-opt-light { display: inline-flex; align-items: center; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .dp-theme-btn .dp-opt-dark { display: none; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .dp-theme-btn .dp-opt-light { display: inline-flex; align-items: center; }
+}
+
+/* Desloca topbar sticky interna do dashboard para baixo da barra do portal */
+:root.dp-has-shell .topbar {
+  top: var(--dp-bar-h);
+}
+
+/* ===== Harmonização de superfícies, bordas e tabelas (claro e escuro) ===== */
+.topbar {
+  background: var(--dp-topbar) !important;
+  border-bottom-color: var(--dp-border) !important;
+}
+
+.topbar .logo,
+.topbar img,
+header img {
+  background: #FFFFFF !important;
+  border-color: var(--dp-border) !important;
+}
+
+.card, .kpi, .panel, .box, .sec, .chart-card, .kpi-card, .mini,
+.hero-panel, .table-card, .meta-card, .section-card, .summary-card,
+.collab-card, .empty, .empty-state {
+  background-color: var(--dp-panel);
+  border-color: var(--dp-border) !important;
+  box-shadow: var(--shadow-tonal);
+}
+
+.card:hover, .kpi:hover, .kpi-card:hover, .mini:hover {
+  border-color: var(--dp-border-strong) !important;
+  box-shadow: var(--shadow-hover);
+}
+
+.nav, .view-toggle, .seg, .pills, .tabs, .sec-head .tag, .clone-pill,
+.week-pill, .pill, .day-btn, .month-btn, select:not(.dp-switcher),
+#corSection .meta-card {
+  border-color: var(--dp-border);
+}
+
+/* Tabelas */
+thead th, th {
+  background-color: var(--dp-panel-subtle) !important;
+  color: var(--dp-muted) !important;
+  border-bottom-color: var(--dp-border) !important;
+}
+
+tbody td {
+  border-bottom-color: var(--dp-divider) !important;
+  color: var(--dp-ink);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--dp-zebra) !important;
+}
+
+tbody tr:hover td {
+  background: var(--dp-green-soft) !important;
+}
+
+/* ===== Regras específicas de Modo Escuro (quando dark ativo) ===== */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .nav,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .view-toggle,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sec-head .tag,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .clone-pill,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .week-pill:not(.active),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .day-btn:not(.active),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .month-btn:not(.active),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) select:not(.dp-switcher),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #corSection .meta-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .empty,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .empty-state {
+  background: var(--dp-panel-subtle) !important;
+  color: var(--dp-ink) !important;
+  border-color: var(--dp-border) !important;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .card.overall .icon-badge {
+  background: rgba(55, 168, 99, 0.2) !important;
+  color: #8FD3A6 !important;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .alert {
+  background: rgba(232, 111, 99, 0.14) !important;
+  border-color: rgba(232, 111, 99, 0.35) !important;
+  color: #F4C4BE !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .alert.ok {
+  background: rgba(55, 168, 99, 0.14) !important;
+  border-color: rgba(143, 211, 166, 0.35) !important;
+  color: #B7E6C7 !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .alert.warn {
+  background: rgba(224, 168, 76, 0.15) !important;
+  border-color: rgba(224, 168, 76, 0.38) !important;
+  color: #F5CF86 !important;
+}
+
+/* Gráficos SVG (Inventário & CQE) no modo escuro */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg text[fill="#14201B" i],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg text[fill="#33403a" i] {
+  fill: #EDF4F0 !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg text[fill="#3A473F" i],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg text[fill="#5a6a62" i] {
+  fill: #BED0C5 !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg text[fill="#5A6B63" i],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg text[fill="#7c8a83" i] {
+  fill: #8EA397 !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg line[stroke="#eef2ef" i],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg polygon[stroke="#eef2ef" i],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg line[stroke="rgba(20,32,27,0.08)"] {
+  stroke: rgba(237, 244, 240, 0.11) !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg line[stroke="rgba(20,32,27,0.22)"] {
+  stroke: rgba(237, 244, 240, 0.24) !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg circle[stroke="#fff" i],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) svg circle[stroke="#ffffff" i] {
+  stroke: #12241A !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .nav,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .view-toggle,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .sec-head .tag,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .clone-pill,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .week-pill:not(.active),
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .day-btn:not(.active),
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .month-btn:not(.active),
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) select:not(.dp-switcher),
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #corSection .meta-card,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .empty,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .empty-state {
+    background: var(--dp-panel-subtle) !important;
+    color: var(--dp-ink) !important;
+    border-color: var(--dp-border) !important;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .card.overall .icon-badge {
+    background: rgba(55, 168, 99, 0.2) !important;
+    color: #8FD3A6 !important;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .alert {
+    background: rgba(232, 111, 99, 0.14) !important;
+    border-color: rgba(232, 111, 99, 0.35) !important;
+    color: #F4C4BE !important;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .alert.ok {
+    background: rgba(55, 168, 99, 0.14) !important;
+    border-color: rgba(143, 211, 166, 0.35) !important;
+    color: #B7E6C7 !important;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .alert.warn {
+    background: rgba(224, 168, 76, 0.15) !important;
+    border-color: rgba(224, 168, 76, 0.38) !important;
+    color: #F5CF86 !important;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg text[fill="#14201B" i],
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg text[fill="#33403a" i] {
+    fill: #EDF4F0 !important;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg text[fill="#3A473F" i],
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg text[fill="#5a6a62" i] {
+    fill: #BED0C5 !important;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg text[fill="#5A6B63" i],
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg text[fill="#7c8a83" i] {
+    fill: #8EA397 !important;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg line[stroke="#eef2ef" i],
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg polygon[stroke="#eef2ef" i],
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg line[stroke="rgba(20,32,27,0.08)"] {
+    stroke: rgba(237, 244, 240, 0.11) !important;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg line[stroke="rgba(20,32,27,0.22)"] {
+    stroke: rgba(237, 244, 240, 0.24) !important;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg circle[stroke="#fff" i],
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) svg circle[stroke="#ffffff" i] {
+    stroke: #12241A !important;
+  }
+}
+
+/* ===== Responsividade Mobile para todos os dashboards ===== */
+.dp-table-scroll {
+  inline-size: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chart-box {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .dp-shell-inner {
+    gap: 8px;
+    padding-block: 6px;
+  }
+
+  .dp-back-btn {
+    min-block-size: 40px;
+    padding-inline: 10px;
+    font-size: 12.5px;
+  }
+
+  .dp-switcher {
+    min-block-size: 40px;
+    font-size: 16px; /* evita zoom no iOS */
+  }
+
+  .dp-theme-btn {
+    min-inline-size: 40px;
+    min-block-size: 40px;
+  }
+
+  select, input[type="search"], input[type="text"] {
+    font-size: 16px !important;
+  }
+
+  .topbar .tb-in,
+  header {
+    padding-inline: 14px !important;
+  }
+
+  main, .wrap, .container {
+    padding-inline: 14px !important;
+  }
+
+  .nav {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+}
