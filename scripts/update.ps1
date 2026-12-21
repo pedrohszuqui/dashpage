@@ -47,6 +47,10 @@ function Find-Python {
 
 Push-Location $RepoRoot
 try {
+    try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) } catch {}
+    $env:PYTHONUTF8 = "1"
+    $env:PYTHONIOENCODING = "utf-8:replace"
+
     $pyCmd = Find-Python
     $pyArgs = @()
     if ($pyCmd -eq "py") { $pyArgs += "-3" }

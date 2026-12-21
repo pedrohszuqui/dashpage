@@ -11,6 +11,7 @@ import html
 import json
 import os
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -356,6 +357,13 @@ def build_manifest() -> dict:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(errors="replace")
+            except Exception:
+                pass
+
     manifest = build_manifest()
 
     json_path = ROOT / "dashboards.json"
